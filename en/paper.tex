@@ -245,6 +245,15 @@ A2 & Separate canonical budgets, $N\ge2$, $1\le T<N$, $0<c<B$ & \href{run:../lea
 A3 / Fig. 1 & $1\le t\le N$, $1<r<N$, $c>0$, outsiders fixed to constant D & \href{run:../lean/OpenSourceGames/Hybrid.lean}{\nolinkurl{OSGT.hybrid_evaluates}}, \href{run:../lean/OpenSourceGames/Hybrid.lean}{\nolinkurl{OSGT.hybrid_nash_iff}}, \href{run:../lean/OpenSourceGames/Hybrid.lean}{\nolinkurl{OSGT.nash_cooperator_participation}}, \href{run:../lean/OpenSourceGames/Hybrid.lean}{\nolinkurl{OSGT.constant_defection_nash}}, \href{run:../lean/OpenSourceGames/Hybrid.lean}{\nolinkurl{OSGT.max_equilibrium_participation}} & \href{run:../lean/OpenSourceGames/Hybrid.lean}{\nolinkurl{lean/OpenSourceGames/Hybrid.lean}} \\
 \end{longtable}
 \endgroup\par\smallskip
+\section*{Disclosure of AI Assistance}
+Large language models assisted in the research and manuscript preparation for this project, with distinct roles across stages:
+\begin{itemize}
+\item \textbf{Gemini 4 Neon} assisted with initial topic scoping, literature reconnaissance, preliminary modeling and Python prototyping, and workflow coordination.
+\item \textbf{GPT-6.2 Astra} assisted with mathematical exploration, derivation of the divisibility penalty and optimizer rigidity results, end-to-end Lean 4 formalization, the independent operational verification suite, and an independent read-only audit of the formalization and draft manuscripts.
+\item \textbf{GPT-6.2 Sol} assisted with structural manuscript revision, bilingual English/Chinese exposition polishing, LaTeX typesetting, and release-consistency checks.
+\end{itemize}
+All formal mathematical claims in the Lean library (22 project files, 180 named theorems and lemmas, and 676 audited exported declarations) are independently machine-checked by the deterministic Lean 4.28.0 kernel with zero \nolinkurl{sorry} placeholders and only the standard axioms (\nolinkurl{propext}, \nolinkurl{Classical.choice}, \nolinkurl{Quot.sound}), supplemented by independent Python operational checks and Lean kernel replay of a concrete 57-line proof certificate. The human author (\textbf{Jiao Haonan}) reviewed the work and takes full responsibility for all mathematical claims, framing, and published content.
+
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}

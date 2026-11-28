@@ -153,6 +153,16 @@ The reproduction driver scans locally owned sources for proof placeholders and e
 | Source access and the padding witness | [`OSGT.threeCycle_same_view_opposite_actions`](../lean/OpenSourceGames/Visibility.lean#L18), [`OSGT.no_oneHop_factorization`](../lean/OpenSourceGames/Visibility.lean#L50), [`OSGT.overbudget_search_defaults`](../lean/OpenSourceGames/Visibility.lean#L63), [`OSGT.padding_true_quorum_flips_action`](../lean/OpenSourceGames/Visibility.lean#L126) |
 | Worst-case guarantee | [`OSGT.isolated_survives_arbitrary_code`](../lean/OpenSourceGames/ExtremalByzantine.lean#L63), [`OSGT.extremal_byzantine_survival`](../lean/OpenSourceGames/ExtremalByzantine.lean#L105) |
 
+## Disclosure of AI Assistance
+
+Large language models assisted in the research and manuscript preparation for this project, with distinct roles across stages:
+
+- **Gemini 4 Neon** assisted with initial topic scoping, literature reconnaissance, preliminary modeling and Python prototyping, and workflow coordination.
+- **GPT-6.2 Astra** assisted with mathematical exploration, derivation of the divisibility penalty and optimizer rigidity results, end-to-end Lean 4 formalization, the independent operational verification suite, and an independent read-only audit of the formalization and draft manuscripts.
+- **GPT-6.2 Sol** assisted with structural manuscript revision, bilingual English/Chinese exposition polishing, LaTeX typesetting, and release-consistency checks.
+
+All formal mathematical claims in the Lean library (22 project files, 180 named theorems and lemmas, and 676 audited exported declarations) are independently machine-checked by the deterministic Lean 4.28.0 kernel with zero `sorry` placeholders and only the standard axioms (`propext`, `Classical.choice`, `Quot.sound`), supplemented by independent Python operational checks and Lean kernel replay of a concrete 57-line proof certificate. The human author (**Jiao Haonan**) reviewed the work and takes full responsibility for all mathematical claims, framing, and published content.
+
 ## References
 
 Andrew Critch (2019). [A Parametric, Resource-Bounded Generalization of Löb's Theorem, and a Robust Cooperation Criterion for Open-Source Game Theory](https://doi.org/10.1017/jsl.2017.42). The Journal of Symbolic Logic 84(4), 1368–1381.

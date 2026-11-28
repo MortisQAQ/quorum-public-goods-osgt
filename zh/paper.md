@@ -215,6 +215,16 @@ $$
 | A2 | Separate canonical budgets, $N\ge2$, $1\le T<N$, $0<c<B$ | [`OSGT.threshold_complete_separation`](../lean/OpenSourceGames/TopologicalEquilibria.lean#L64), [`OSGT.threshold_cycle_separation`](../lean/OpenSourceGames/TopologicalEquilibria.lean#L73) | [`lean/OpenSourceGames/TopologicalEquilibria.lean`](../lean/OpenSourceGames/TopologicalEquilibria.lean) |
 | A3 / Fig. 1 | $1\le t\le N$, $1<r<N$, $c>0$, outsiders fixed to constant D | [`OSGT.hybrid_evaluates`](../lean/OpenSourceGames/Hybrid.lean#L61), [`OSGT.hybrid_nash_iff`](../lean/OpenSourceGames/Hybrid.lean#L127), [`OSGT.nash_cooperator_participation`](../lean/OpenSourceGames/Hybrid.lean#L51), [`OSGT.constant_defection_nash`](../lean/OpenSourceGames/Hybrid.lean#L193), [`OSGT.max_equilibrium_participation`](../lean/OpenSourceGames/Hybrid.lean#L221) | [`lean/OpenSourceGames/Hybrid.lean`](../lean/OpenSourceGames/Hybrid.lean) |
 
+## 人工智能辅助与验证说明
+
+本研究与文稿撰写过程中借助了大语言模型的辅助，各模型在不同阶段的分工如下：
+
+- **Gemini 4 Neon** 协助完成了初期选题凝练、文献调研、初步建模与 Python 原型验证，以及工作流协调。
+- **GPT-6.2 Astra** 协助完成了数学探索、整除性惩罚与最优设计图刚性结论的推导、端到端 Lean 4 形式化、独立运行检查套件的编写，以及对形式化代码与手稿初稿的独立只读审计。
+- **GPT-6.2 Sol** 协助完成了论文结构修订、中英双语表述润色、LaTeX 排版以及发布一致性检查。
+
+本项目中 Lean 形式化库（共 22 个项目文件、180 条具名定理与引理、676 个受审导出声明）的全部数学结论均由确定性的 Lean 4.28.0 内核独立检验通过，不含任何 `sorry` 占位符与自定义公理，仅依赖标准公理（`propext`、`Classical.choice`、`Quot.sound`），并辅以独立的 Python 运行检查及一份 57 行具体证明证书的 Lean 内核重放检验。作者 **Jiao Haonan** 已审阅全部工作，并对全文所有数学主张、论述框架与发表内容负全部责任。
+
 ## 参考文献
 
 G. J. Baxter, S. N. Dorogovtsev, A. V. Goltsev, and J. F. F. Mendes (2011). [Heterogeneous-$k$-core versus bootstrap percolation on complex networks](https://doi.org/10.1103/PhysRevE.83.051134). Physical Review E 83, 051134.

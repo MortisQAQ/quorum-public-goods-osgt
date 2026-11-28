@@ -215,6 +215,16 @@ The labels used above locate the precise formal counterparts below. The table gr
 | A2 | Separate canonical budgets, $N\ge2$, $1\le T<N$, $0<c<B$ | [`OSGT.threshold_complete_separation`](../lean/OpenSourceGames/TopologicalEquilibria.lean#L64), [`OSGT.threshold_cycle_separation`](../lean/OpenSourceGames/TopologicalEquilibria.lean#L73) | [`lean/OpenSourceGames/TopologicalEquilibria.lean`](../lean/OpenSourceGames/TopologicalEquilibria.lean) |
 | A3 / Fig. 1 | $1\le t\le N$, $1<r<N$, $c>0$, outsiders fixed to constant D | [`OSGT.hybrid_evaluates`](../lean/OpenSourceGames/Hybrid.lean#L61), [`OSGT.hybrid_nash_iff`](../lean/OpenSourceGames/Hybrid.lean#L127), [`OSGT.nash_cooperator_participation`](../lean/OpenSourceGames/Hybrid.lean#L51), [`OSGT.constant_defection_nash`](../lean/OpenSourceGames/Hybrid.lean#L193), [`OSGT.max_equilibrium_participation`](../lean/OpenSourceGames/Hybrid.lean#L221) | [`lean/OpenSourceGames/Hybrid.lean`](../lean/OpenSourceGames/Hybrid.lean) |
 
+## Disclosure of AI Assistance
+
+Large language models assisted in the research and manuscript preparation for this project, with distinct roles across stages:
+
+- **Gemini 4 Neon** assisted with initial topic scoping, literature reconnaissance, preliminary modeling and Python prototyping, and workflow coordination.
+- **GPT-6.2 Astra** assisted with mathematical exploration, derivation of the divisibility penalty and optimizer rigidity results, end-to-end Lean 4 formalization, the independent operational verification suite, and an independent read-only audit of the formalization and draft manuscripts.
+- **GPT-6.2 Sol** assisted with structural manuscript revision, bilingual English/Chinese exposition polishing, LaTeX typesetting, and release-consistency checks.
+
+All formal mathematical claims in the Lean library (22 project files, 180 named theorems and lemmas, and 676 audited exported declarations) are independently machine-checked by the deterministic Lean 4.28.0 kernel with zero `sorry` placeholders and only the standard axioms (`propext`, `Classical.choice`, `Quot.sound`), supplemented by independent Python operational checks and Lean kernel replay of a concrete 57-line proof certificate. The human author (**Jiao Haonan**) reviewed the work and takes full responsibility for all mathematical claims, framing, and published content.
+
 ## References
 
 G. J. Baxter, S. N. Dorogovtsev, A. V. Goltsev, and J. F. F. Mendes (2011). [Heterogeneous-$k$-core versus bootstrap percolation on complex networks](https://doi.org/10.1103/PhysRevE.83.051134). Physical Review E 83, 051134.

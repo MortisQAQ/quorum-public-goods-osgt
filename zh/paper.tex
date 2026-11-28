@@ -244,6 +244,15 @@ A2 & Separate canonical budgets, $N\ge2$, $1\le T<N$, $0<c<B$ & \href{run:../lea
 A3 / Fig. 1 & $1\le t\le N$, $1<r<N$, $c>0$, outsiders fixed to constant D & \href{run:../lean/OpenSourceGames/Hybrid.lean}{\nolinkurl{OSGT.hybrid_evaluates}}, \href{run:../lean/OpenSourceGames/Hybrid.lean}{\nolinkurl{OSGT.hybrid_nash_iff}}, \href{run:../lean/OpenSourceGames/Hybrid.lean}{\nolinkurl{OSGT.nash_cooperator_participation}}, \href{run:../lean/OpenSourceGames/Hybrid.lean}{\nolinkurl{OSGT.constant_defection_nash}}, \href{run:../lean/OpenSourceGames/Hybrid.lean}{\nolinkurl{OSGT.max_equilibrium_participation}} & \href{run:../lean/OpenSourceGames/Hybrid.lean}{\nolinkurl{lean/OpenSourceGames/Hybrid.lean}} \\
 \end{longtable}
 \endgroup\par\smallskip
+\section*{人工智能辅助与验证说明}
+本研究与文稿撰写过程中借助了大语言模型的辅助，各模型在不同阶段的分工如下：
+\begin{itemize}
+\item \textbf{Gemini 4 Neon} 协助完成了初期选题凝练、文献调研、初步建模与 Python 原型验证，以及工作流协调。
+\item \textbf{GPT-6.2 Astra} 协助完成了数学探索、整除性惩罚与最优设计图刚性结论的推导、端到端 Lean 4 形式化、独立运行检查套件的编写，以及对形式化代码与手稿初稿的独立只读审计。
+\item \textbf{GPT-6.2 Sol} 协助完成了论文结构修订、中英双语表述润色、LaTeX 排版以及发布一致性检查。
+\end{itemize}
+本项目中 Lean 形式化库（共 22 个项目文件、180 条具名定理与引理、676 个受审导出声明）的全部数学结论均由确定性的 Lean 4.28.0 内核独立检验通过，不含任何 \nolinkurl{sorry} 占位符与自定义公理，仅依赖标准公理（\nolinkurl{propext}、\nolinkurl{Classical.choice}、\nolinkurl{Quot.sound}），并辅以独立的 Python 运行检查及一份 57 行具体证明证书的 Lean 内核重放检验。作者 \textbf{Jiao Haonan} 已审阅全部工作，并对全文所有数学主张、论述框架与发表内容负全部责任。
+
 \bibliographystyle{plain}
 \bibliography{../en/references}
 \end{document}

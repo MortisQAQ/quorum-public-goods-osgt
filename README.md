@@ -67,6 +67,12 @@ $env:TEMP = 'D:\tmp'
 
 The driver checks the build, axioms, numerical report, two generated SVGs, and certificate replay in Python and Lean. The figure PDFs are separately checked vector reproductions. Figure 2 reports survival under **constant defection**, while Table 1 covers **arbitrary program replacement**. To typeset, run `latexmk -xelatex paper.tex` from `en/`, `zh/` or `companion/` using TeX with BibTeX and `ctex` for Chinese. [Driver](verify.ps1)
 
+## AI Assistance
+
+Large language models assisted in this research under human supervision: **Gemini 4 Neon** assisted with initial topic scoping, literature reconnaissance, preliminary modeling and Python prototyping, and workflow coordination; **GPT-6.2 Astra** assisted with mathematical exploration, derivation of the divisibility penalty and optimizer rigidity results, end-to-end Lean 4 formalization, the independent operational verification suite, and an independent read-only audit; and **GPT-6.2 Sol** assisted with structural manuscript revision, bilingual exposition polishing, LaTeX typesetting, and release-consistency checks.
+
+All formal claims in the Lean library (22 project files, 180 named theorems and lemmas, 676 audited exported declarations) are machine-checked by the deterministic Lean 4.28.0 kernel with zero `sorry` placeholders and only standard axioms (`propext`, `Classical.choice`, `Quot.sound`), supplemented by independent Python operational checks and Lean kernel replay of the 57-line proof certificate. The author (**Jiao Haonan**) reviewed the work and takes full responsibility for all mathematical claims, framing, and published content.
+
 ## Citation
 
 ~~~bibtex
