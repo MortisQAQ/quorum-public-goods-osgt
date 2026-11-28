@@ -1,4 +1,4 @@
-# Checking Bounded Proofs in Quorum Public-Goods Games
+# Coalition Stability and Fault Resilience in Multiplayer Open-Source Game Theory: Verification Companion
 
 Jiao Haonan · Verification companion, 2026
 

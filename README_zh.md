@@ -1,6 +1,8 @@
-# 一次程序故障后，还有多少人继续出资？
+# 多人开源博弈论的 Lean 4 形式化
 
 [English](README.md) | **简体中文**
+
+本仓库将基于证明的**开源博弈论（OSGT）**从两人囚徒困境（[Duclaux et al., 2026](https://arxiv.org/abs/2611.33193)，[`ColombanD/open-source-game-theory`](https://github.com/ColombanD/open-source-game-theory)）推广至 **$N$ 人公共品博弈**。文中关于**联盟稳定性（合谋）**、**最优容错韧性**与**图刚性分类**的精确刻画均已在 **Lean 4.28.0** 中完成机器形式化证明。
 
 若公共证明系统能够证实足够多的指定邻居也选择出资，参与者便会出资。在线性公共品博弈中，取有理参数 $r,c$ 满足 $1<r<N$ 且 $c>0$，并令 $q=\lceil N/r\rceil$。在所有充分大证明预算下能以纳什均衡维持全员出资的可行设计中，任意替换一人的程序后，其余人中可保证继续出资的最多人数为
 
@@ -70,8 +72,8 @@ $env:TEMP = 'D:\tmp'
 ~~~bibtex
 @misc{quorum_public_goods_2026,
   author = {Jiao, Haonan},
-  title = {How Much Cooperation Survives One Fault?
-           Program Equilibrium in Quorum Public-Goods Games},
+  title = {Coalition Stability and Fault Resilience in Multiplayer Open-Source Game Theory:
+           Exact Bounds, Rigidity, and Lean 4 Formalization},
   year = {2026},
   howpublished = {Research manuscript with a Lean 4 formalization},
   url = {https://github.com/MortisQAQ/quorum-public-goods-osgt}

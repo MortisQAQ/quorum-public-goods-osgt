@@ -1,4 +1,4 @@
-# How Much Cooperation Survives One Fault? Program Equilibrium in Quorum Public-Goods Games
+# Coalition Stability and Fault Resilience in Multiplayer Open-Source Game Theory: Exact Bounds, Rigidity, and Lean 4 Formalization
 
 Jiao Haonan · Unpublished research manuscript, 2026
 

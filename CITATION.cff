@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software or its formalization, please cite it as below."
 type: software
-title: "How Much Cooperation Survives One Fault? Program Equilibrium in Quorum Public-Goods Games"
+title: "Coalition Stability and Fault Resilience in Multiplayer Open-Source Game Theory: Exact Bounds, Rigidity, and Lean 4 Formalization"
 authors:
   - given-names: Haonan
     family-names: Jiao

@@ -1,6 +1,8 @@
-# How much cooperation survives one fault?
+# Multiplayer Open-Source Game Theory, Mechanized
 
 **English** | [简体中文](README_zh.md)
+
+This repository extends proof-based **Open-Source Game Theory (OSGT)** from the two-player Prisoner's Dilemma ([Duclaux et al., 2026](https://arxiv.org/abs/2611.33193), [`ColombanD/open-source-game-theory`](https://github.com/ColombanD/open-source-game-theory)) to **$N$-player public-goods games**. Its theorems on **coalition stability (collusion)**, **optimal fault resilience**, and **graph rigidity** are fully mechanized in **Lean 4.28.0**.
 
 Players contribute if a public prover can establish that enough designated neighbors also contribute. In the linear public-goods game, take rational parameters $r,c$ with $1<r<N$ and $c>0$, and set $q=\lceil N/r\rceil$. Among viable designs sustaining full contribution in Nash equilibrium at all sufficiently large proof budgets, the largest guarantee after one arbitrary program replacement is
 
@@ -70,8 +72,8 @@ The driver checks the build, axioms, numerical report, two generated SVGs, and c
 ~~~bibtex
 @misc{quorum_public_goods_2026,
   author = {Jiao, Haonan},
-  title = {How Much Cooperation Survives One Fault?
-           Program Equilibrium in Quorum Public-Goods Games},
+  title = {Coalition Stability and Fault Resilience in Multiplayer Open-Source Game Theory:
+           Exact Bounds, Rigidity, and Lean 4 Formalization},
   year = {2026},
   howpublished = {Research manuscript with a Lean 4 formalization},
   url = {https://github.com/MortisQAQ/quorum-public-goods-osgt}
