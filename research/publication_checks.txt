@@ -1,0 +1,84 @@
+Local public-release verification, 2026-11-28
+
+The pinned Windows driver exited 0 without a publish operation.
+Lean 4.28.0 / Mathlib v4.28.0 (8f9d9cff6bd728b17a24e163c9402775d9e6a365).
+3123 Lake jobs, 22 project proof files scanned, 59 explicit #print axioms queries.
+676 exported theorem/axiom declarations, with dependencies propext, Classical.choice and Quot.sound.
+Python independently reproduced four artifacts. Both Python and Lean accepted the 57-line
+certificate for player 0's guard, at derivation-tree cost 235986 within budget 67108864.
+
+Publication checks
+- CITATION.cff passed the official CFF 1.2.0 schema. README and the three manuscripts credit
+  Jiao Haonan. The MIT notice applies to this project's contributions and credits the upstream design.
+- XeLaTeX and BibTeX built the English paper (11 pages), Chinese paper (10 pages),
+  and companion (7 pages). All show Jiao Haonan and 2026 on page one.
+  All three have zero unresolved references, zero missing-glyph diagnostics, and zero overfull boxes.
+- Exact local allowlist: 56 files including this report. Git ignore rules excluded the local
+  comparison checkout, archived work, internal review material, dependency cache, and test probes.
+  Scrubbing found no private paths or internal references in the candidate content.
+- 913 relative Markdown/TeX targets resolve within the public tree. The main and companion
+  name-and-owner audit checked 99 exact Lean declarations in the compiled library and 229
+  manuscript/README declaration-line anchors. Both main editions share the equations and citations.
+- The topology checker uses the universal singleton Nash test independently of minimum survival.
+  Its uneven-loss regression, all four generated-artifact comparisons, and the replay passed.
+  The figure PDFs match the SVG labels. Figure 2 depicts outcomes after constant defection.
+- The license notice grants terms for this project's contributions. The pinned upstream
+  revision has no visible license grant, and parts of mutual_loeb, bloeb and pblt_bounded
+  in BoundedGL.lean match upstream. Technical checks do not establish redistribution permission.
+
+SHA-256 of verified files (the present report is omitted from its own checksum list)
+3141ea4ae68025b810de385713b6b03f5d269cf6bbd2ee8bdcb5714723a0c7de  .gitignore
+5233f9322dfeb316a1e4b2698987beac083f3628e5d22165ea7c22e09044a6ff  CITATION.cff
+95517928f53f5a7587d42ea1c992a6c0f639d44f9686e0be54bc9fc1eb540ff3  LICENSE
+f5151313cb3bdba1524ab0cf697ade4500ef31e1abfc86b658dabfb243d0231d  README.md
+1697c21994a5692f7a9a50a4338d9648cc0a9311dd977ddcab9f6660df0d6c4f  code/bounded_search.py
+c580c35151d8a02fad1a0684b3655e404c3a5a0561e8211d788285d845243d1f  code/example_npf_certificate.json
+cc5237610a6e5df32365ff1f7c21346ac2f2e44635239553897f7ca185a98215  code/lean_certificate.py
+ee8b542dd1bf325a600f1a7f4e9579521b4456e9cd2c20439c909fae47a1f98c  code/npf_certificates.py
+43d4d34bb6a217f3d6eef7afbf8dab4c5c1aae799cca51baa86303b84f83b420  code/operational_checks.py
+b8150068b736e7d0125200abbe05ebb110777d3ad30cdb950f207db579f2fd19  code/verification_report.json
+5619fb6a1bd85e173791c58a95f96a01972449a41a182cf601ed225a8e77d6b2  code/verify_osgt.py
+783d5ffbb2734977d4f1d24f3c1cefc2677d1b9f5799d44785bf59a9e0c32486  companion/paper.md
+ce337d46846ea4e60e36a36601e445bb534eba8879eed86740041637f7cbc10d  companion/paper.pdf
+511fa16a1b2e233e4aae2062dcd01b514ee1e5af1023aaa73c9930640dc9b0b7  companion/paper.tex
+b3711688b3f96ee5ca0c7a6fe678268cf1c554201d798e476e3732eb6e1ed117  en/paper.md
+8a4e5066a86c96198d8695dc62f5f81da5ad0de61eb7008d877739a8f38bd0e1  en/paper.pdf
+3614681cdb53c8165b8d2bf2134d0f25b3215685a7ee368972485524bc361655  en/paper.tex
+8add5cffd0dd054e62d60d7255df9341865749d58ed92a3c51dac246e955bbbf  en/references.bib
+d785c249749cfd3938e2b1ae8488b5f03b02e6813e13098010a5d69aedb67458  figures/fig1_phase_transition.pdf
+92bb2d7dbd5bc0bc17854d6134c6b3c824f254fe22d42d9ccc8df598c5d40f32  figures/fig1_phase_transition.svg
+c35f0c496bf29c5867940e8862bb0c5241d1054dcfdaeafa7fab4e39e3a4e331  figures/fig2_resilience_pareto.pdf
+881bad8f2453930696221f45b79f48794a7c63a979c8cc8e6f041a19d8af2570  figures/fig2_resilience_pareto.svg
+c09ab5727a16ab32a002c2d179107fa81d3dbddba9d963428f4b9d9e4bacfb50  lean/Audit.lean
+f9e38ebe2508b25d22f93bc1c389c7f8bf7fc7d01d02b5164e8b3b2024e46a65  lean/OpenSourceGames.lean
+75db330423d5dd7a1deccf17784ae7562ff524b7114bd5ae1783eff9c69df86f  lean/OpenSourceGames/Asymptotics.lean
+bb3a08de1447337b48f1c6166d47c157f4ae917d92cbc9bad1816a4d831df471  lean/OpenSourceGames/BoundedGL.lean
+56bdaf2ee8d8f3ebce33a4caf02c6ac8bb401d6297ef63b453e254e72512053c  lean/OpenSourceGames/CoreEquivalence.lean
+9ff681605c63bfd3dd33877eca659609ee8403a4d5ffbd6008085dcb7c627925  lean/OpenSourceGames/Equilibria.lean
+0f8d2ce83f6b02325b63d11d3a03746042f8a60c6565210e3c04e4289bbe4cc8  lean/OpenSourceGames/Extremal.lean
+504884da38936df1d09c1b6b8d2ff83bc4296f30c95da88b5ebf8865d3240dec  lean/OpenSourceGames/ExtremalByzantine.lean
+0bd9da1bf7583a260eea58208bab189230bd369bd4f88b589f7dd242c2466612  lean/OpenSourceGames/ExtremalEquilibria.lean
+71bd381f441ed63e013666ecb00c66dd8da10a23bfab418eed4d0fbaa4b05684  lean/OpenSourceGames/Hybrid.lean
+07bcbfc79dfd8df1786adab31785d1d8f92e0e3632798a7ba9e5bce7f1dee442  lean/OpenSourceGames/MainResults.lean
+99558e41c6a27f83ef5ead81746019a3fb6f5489bcf3f831aaef62a8e2be7093  lean/OpenSourceGames/Mixed.lean
+f70b8fcfebf2089b9fa941cc23a738cc232f09851629db9cc97c8c502c386de1  lean/OpenSourceGames/ModularTopology.lean
+125bd040588576cf876954ba14069eec62782a97cfbacac8fe17dea9fd07dd6a  lean/OpenSourceGames/NPlayerEngine.lean
+5f8a6542195e2cb7b55ec301670b594d0b7e5cfa4bc1a2b5d103f7dcfacfbe8a  lean/OpenSourceGames/PayoffAlgebra.lean
+ee1ed60deedee11ba7ea9d5618ecf66a2c96f482e3072f43266e8e5fd8e33816  lean/OpenSourceGames/Payoffs.lean
+259b288d11bd49c616b21af077f881e473ae770003b0ce1f5b4c586244250b5d  lean/OpenSourceGames/PublicGoods.lean
+6cf3de9163d8aafac1c985d47e7f5808eed186442a7088b08604a8e9fb169b5d  lean/OpenSourceGames/Replacement.lean
+7648d4b6dfa2a2ad5e565c35296f16ede93489cb143d507cdf2d004bfb6a2fdf  lean/OpenSourceGames/Rigidity.lean
+036a3ce1103829e857ecbf8aba4baefb52ba294a1e7a7152273efc5cdd8f5cf1  lean/OpenSourceGames/TopologicalEquilibria.lean
+68fe87ff3f45fdd26f12334ce966626256afc90603ec1dabb4bab557c4121ae7  lean/OpenSourceGames/TransparencyGraph.lean
+48a51b5d69ce85dcfd3c926183648cd96d04390c0ef9bc48cc24f43fa68ab9d9  lean/OpenSourceGames/Visibility.lean
+5fdb75a56cccd2ba749f3f731535b032113d90367baef3de6cd1c920e820e8c7  lean/lake-manifest.json
+e82b4b95705cb5f6491a3b1ede3be988912a54637cc4d514bd8a1678aaaea8b7  lean/lakefile.toml
+db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028  lean/lean-toolchain
+948d50ef067b7c557387354256194d34ebbe92d3b11a868647e2939954183841  research/implementation_report.md
+62d75e9716870822cc0a38ea939e1d65095b336650232dfe2d3928d5a90f8096  research/lean_theorems.md
+1993caa9db4abbbce56966c939766bbcac41b53f13b98d6461773967e7f991fb  research/osgt_blueprint.md
+5210a270d1733f1e1d03997bf47784293b279ca3f78fb3af750e8edd4ff509f6  research/verification_log.txt
+92c6902839d4763ebaa8b739b0e8050396aceccc8ac47a5fb876db4c483893ee  verify.ps1
+849a4d73d5bdb12fbd7f75665c85672bfac6a33a4b94c4215606a05d9f921c26  zh/paper.md
+c04c04589eb0c9b92d037bcf1bcd012f9e847ec80b33197fc365892fba781283  zh/paper.pdf
+a2f3ffa195cc36c8dd3a7f3a89c6dd38d7668b17d605264db14be051f551bf74  zh/paper.tex

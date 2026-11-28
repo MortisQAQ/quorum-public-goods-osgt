@@ -1,0 +1,1149 @@
+{
+  "profile": [
+    [
+      "search",
+      67108864,
+      [
+        "or",
+        [
+          "and",
+          [
+            "plays",
+            1,
+            "C"
+          ],
+          [
+            "top"
+          ]
+        ],
+        [
+          "bot"
+        ]
+      ],
+      [
+        "const",
+        "C"
+      ],
+      [
+        "const",
+        "D"
+      ]
+    ],
+    [
+      "search",
+      67108864,
+      [
+        "or",
+        [
+          "and",
+          [
+            "plays",
+            2,
+            "C"
+          ],
+          [
+            "top"
+          ]
+        ],
+        [
+          "bot"
+        ]
+      ],
+      [
+        "const",
+        "C"
+      ],
+      [
+        "const",
+        "D"
+      ]
+    ],
+    [
+      "search",
+      67108864,
+      [
+        "or",
+        [
+          "and",
+          [
+            "plays",
+            0,
+            "C"
+          ],
+          [
+            "top"
+          ]
+        ],
+        [
+          "bot"
+        ]
+      ],
+      [
+        "const",
+        "C"
+      ],
+      [
+        "const",
+        "D"
+      ]
+    ]
+  ],
+  "goal": [
+    "or",
+    [
+      "and",
+      [
+        "plays",
+        1,
+        "C"
+      ],
+      [
+        "top"
+      ]
+    ],
+    [
+      "bot"
+    ]
+  ],
+  "budget": 67108864,
+  "cost": 235986,
+  "lines": [
+    {
+      "rule": "andLeft",
+      "args": [
+        [
+          "plays",
+          0,
+          "C"
+        ],
+        [
+          "and",
+          [
+            "plays",
+            1,
+            "C"
+          ],
+          [
+            "and",
+            [
+              "plays",
+              2,
+              "C"
+            ],
+            [
+              "top"
+            ]
+          ]
+        ]
+      ],
+      "refs": []
+    },
+    {
+      "rule": "andRight",
+      "args": [
+        [
+          "plays",
+          0,
+          "C"
+        ],
+        [
+          "and",
+          [
+            "plays",
+            1,
+            "C"
+          ],
+          [
+            "and",
+            [
+              "plays",
+              2,
+              "C"
+            ],
+            [
+              "top"
+            ]
+          ]
+        ]
+      ],
+      "refs": []
+    },
+    {
+      "rule": "andLeft",
+      "args": [
+        [
+          "plays",
+          1,
+          "C"
+        ],
+        [
+          "and",
+          [
+            "plays",
+            2,
+            "C"
+          ],
+          [
+            "top"
+          ]
+        ]
+      ],
+      "refs": []
+    },
+    {
+      "rule": "andRight",
+      "args": [
+        [
+          "plays",
+          1,
+          "C"
+        ],
+        [
+          "and",
+          [
+            "plays",
+            2,
+            "C"
+          ],
+          [
+            "top"
+          ]
+        ]
+      ],
+      "refs": []
+    },
+    {
+      "rule": "implTrans",
+      "args": [],
+      "refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "rule": "implTrans",
+      "args": [],
+      "refs": [
+        1,
+        3
+      ]
+    },
+    {
+      "rule": "andLeft",
+      "args": [
+        [
+          "plays",
+          2,
+          "C"
+        ],
+        [
+          "top"
+        ]
+      ],
+      "refs": []
+    },
+    {
+      "rule": "andRight",
+      "args": [
+        [
+          "plays",
+          2,
+          "C"
+        ],
+        [
+          "top"
+        ]
+      ],
+      "refs": []
+    },
+    {
+      "rule": "implTrans",
+      "args": [],
+      "refs": [
+        5,
+        6
+      ]
+    },
+    {
+      "rule": "implTrans",
+      "args": [],
+      "refs": [
+        5,
+        7
+      ]
+    },
+    {
+      "rule": "implTop",
+      "args": [
+        [
+          "and",
+          [
+            "plays",
+            0,
+            "C"
+          ],
+          [
+            "and",
+            [
+              "plays",
+              1,
+              "C"
+            ],
+            [
+              "and",
+              [
+                "plays",
+                2,
+                "C"
+              ],
+              [
+                "top"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "refs": []
+    },
+    {
+      "rule": "andIntroImp",
+      "args": [],
+      "refs": [
+        4,
+        10
+      ]
+    },
+    {
+      "rule": "orLeft",
+      "args": [
+        [
+          "and",
+          [
+            "plays",
+            1,
+            "C"
+          ],
+          [
+            "top"
+          ]
+        ],
+        [
+          "bot"
+        ]
+      ],
+      "refs": []
+    },
+    {
+      "rule": "implTrans",
+      "args": [],
+      "refs": [
+        11,
+        12
+      ]
+    },
+    {
+      "rule": "axKf",
+      "args": [
+        946,
+        33554432,
+        67108864,
+        [
+          "and",
+          [
+            "plays",
+            0,
+            "C"
+          ],
+          [
+            "and",
+            [
+              "plays",
+              1,
+              "C"
+            ],
+            [
+              "and",
+              [
+                "plays",
+                2,
+                "C"
+              ],
+              [
+                "top"
+              ]
+            ]
+          ]
+        ],
+        [
+          "or",
+          [
+            "and",
+            [
+              "plays",
+              1,
+              "C"
+            ],
+            [
+              "top"
+            ]
+          ],
+          [
+            "bot"
+          ]
+        ]
+      ],
+      "refs": []
+    },
+    {
+      "rule": "boxIntro",
+      "args": [
+        946
+      ],
+      "refs": [
+        13
+      ]
+    },
+    {
+      "rule": "mp",
+      "args": [],
+      "refs": [
+        14,
+        15
+      ]
+    },
+    {
+      "rule": "searchBranch",
+      "args": [
+        0
+      ],
+      "refs": []
+    },
+    {
+      "rule": "implTrans",
+      "args": [],
+      "refs": [
+        16,
+        17
+      ]
+    },
+    {
+      "rule": "implTop",
+      "args": [
+        [
+          "and",
+          [
+            "plays",
+            0,
+            "C"
+          ],
+          [
+            "and",
+            [
+              "plays",
+              1,
+              "C"
+            ],
+            [
+              "and",
+              [
+                "plays",
+                2,
+                "C"
+              ],
+              [
+                "top"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "refs": []
+    },
+    {
+      "rule": "andIntroImp",
+      "args": [],
+      "refs": [
+        8,
+        19
+      ]
+    },
+    {
+      "rule": "orLeft",
+      "args": [
+        [
+          "and",
+          [
+            "plays",
+            2,
+            "C"
+          ],
+          [
+            "top"
+          ]
+        ],
+        [
+          "bot"
+        ]
+      ],
+      "refs": []
+    },
+    {
+      "rule": "implTrans",
+      "args": [],
+      "refs": [
+        20,
+        21
+      ]
+    },
+    {
+      "rule": "axKf",
+      "args": [
+        1174,
+        33554432,
+        67108864,
+        [
+          "and",
+          [
+            "plays",
+            0,
+            "C"
+          ],
+          [
+            "and",
+            [
+              "plays",
+              1,
+              "C"
+            ],
+            [
+              "and",
+              [
+                "plays",
+                2,
+                "C"
+              ],
+              [
+                "top"
+              ]
+            ]
+          ]
+        ],
+        [
+          "or",
+          [
+            "and",
+            [
+              "plays",
+              2,
+              "C"
+            ],
+            [
+              "top"
+            ]
+          ],
+          [
+            "bot"
+          ]
+        ]
+      ],
+      "refs": []
+    },
+    {
+      "rule": "boxIntro",
+      "args": [
+        1174
+      ],
+      "refs": [
+        22
+      ]
+    },
+    {
+      "rule": "mp",
+      "args": [],
+      "refs": [
+        23,
+        24
+      ]
+    },
+    {
+      "rule": "searchBranch",
+      "args": [
+        1
+      ],
+      "refs": []
+    },
+    {
+      "rule": "implTrans",
+      "args": [],
+      "refs": [
+        25,
+        26
+      ]
+    },
+    {
+      "rule": "implTop",
+      "args": [
+        [
+          "and",
+          [
+            "plays",
+            0,
+            "C"
+          ],
+          [
+            "and",
+            [
+              "plays",
+              1,
+              "C"
+            ],
+            [
+              "and",
+              [
+                "plays",
+                2,
+                "C"
+              ],
+              [
+                "top"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "refs": []
+    },
+    {
+      "rule": "andIntroImp",
+      "args": [],
+      "refs": [
+        0,
+        28
+      ]
+    },
+    {
+      "rule": "orLeft",
+      "args": [
+        [
+          "and",
+          [
+            "plays",
+            0,
+            "C"
+          ],
+          [
+            "top"
+          ]
+        ],
+        [
+          "bot"
+        ]
+      ],
+      "refs": []
+    },
+    {
+      "rule": "implTrans",
+      "args": [],
+      "refs": [
+        29,
+        30
+      ]
+    },
+    {
+      "rule": "axKf",
+      "args": [
+        646,
+        33554432,
+        67108864,
+        [
+          "and",
+          [
+            "plays",
+            0,
+            "C"
+          ],
+          [
+            "and",
+            [
+              "plays",
+              1,
+              "C"
+            ],
+            [
+              "and",
+              [
+                "plays",
+                2,
+                "C"
+              ],
+              [
+                "top"
+              ]
+            ]
+          ]
+        ],
+        [
+          "or",
+          [
+            "and",
+            [
+              "plays",
+              0,
+              "C"
+            ],
+            [
+              "top"
+            ]
+          ],
+          [
+            "bot"
+          ]
+        ]
+      ],
+      "refs": []
+    },
+    {
+      "rule": "boxIntro",
+      "args": [
+        646
+      ],
+      "refs": [
+        31
+      ]
+    },
+    {
+      "rule": "mp",
+      "args": [],
+      "refs": [
+        32,
+        33
+      ]
+    },
+    {
+      "rule": "searchBranch",
+      "args": [
+        2
+      ],
+      "refs": []
+    },
+    {
+      "rule": "implTrans",
+      "args": [],
+      "refs": [
+        34,
+        35
+      ]
+    },
+    {
+      "rule": "implTop",
+      "args": [
+        [
+          "box",
+          33554432,
+          [
+            "and",
+            [
+              "plays",
+              0,
+              "C"
+            ],
+            [
+              "and",
+              [
+                "plays",
+                1,
+                "C"
+              ],
+              [
+                "and",
+                [
+                  "plays",
+                  2,
+                  "C"
+                ],
+                [
+                  "top"
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "refs": []
+    },
+    {
+      "rule": "andIntroImp",
+      "args": [],
+      "refs": [
+        36,
+        37
+      ]
+    },
+    {
+      "rule": "andIntroImp",
+      "args": [],
+      "refs": [
+        27,
+        38
+      ]
+    },
+    {
+      "rule": "andIntroImp",
+      "args": [],
+      "refs": [
+        18,
+        39
+      ]
+    },
+    {
+      "rule": "diagF",
+      "args": [
+        216928
+      ],
+      "refs": [
+        40
+      ]
+    },
+    {
+      "rule": "diagB",
+      "args": [
+        216928
+      ],
+      "refs": [
+        40
+      ]
+    },
+    {
+      "rule": "axKf",
+      "args": [
+        7027,
+        216928,
+        224218,
+        [
+          "diag",
+          216928,
+          [
+            "and",
+            [
+              "plays",
+              0,
+              "C"
+            ],
+            [
+              "and",
+              [
+                "plays",
+                1,
+                "C"
+              ],
+              [
+                "and",
+                [
+                  "plays",
+                  2,
+                  "C"
+                ],
+                [
+                  "top"
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "impl",
+          [
+            "box",
+            216928,
+            [
+              "diag",
+              216928,
+              [
+                "and",
+                [
+                  "plays",
+                  0,
+                  "C"
+                ],
+                [
+                  "and",
+                  [
+                    "plays",
+                    1,
+                    "C"
+                  ],
+                  [
+                    "and",
+                    [
+                      "plays",
+                      2,
+                      "C"
+                    ],
+                    [
+                      "top"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            "and",
+            [
+              "plays",
+              0,
+              "C"
+            ],
+            [
+              "and",
+              [
+                "plays",
+                1,
+                "C"
+              ],
+              [
+                "and",
+                [
+                  "plays",
+                  2,
+                  "C"
+                ],
+                [
+                  "top"
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "refs": []
+    },
+    {
+      "rule": "boxIntro",
+      "args": [
+        7027
+      ],
+      "refs": [
+        41
+      ]
+    },
+    {
+      "rule": "mp",
+      "args": [],
+      "refs": [
+        43,
+        44
+      ]
+    },
+    {
+      "rule": "axKf",
+      "args": [
+        224218,
+        217078,
+        441408,
+        [
+          "box",
+          216928,
+          [
+            "diag",
+            216928,
+            [
+              "and",
+              [
+                "plays",
+                0,
+                "C"
+              ],
+              [
+                "and",
+                [
+                  "plays",
+                  1,
+                  "C"
+                ],
+                [
+                  "and",
+                  [
+                    "plays",
+                    2,
+                    "C"
+                  ],
+                  [
+                    "top"
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "and",
+          [
+            "plays",
+            0,
+            "C"
+          ],
+          [
+            "and",
+            [
+              "plays",
+              1,
+              "C"
+            ],
+            [
+              "and",
+              [
+                "plays",
+                2,
+                "C"
+              ],
+              [
+                "top"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "refs": []
+    },
+    {
+      "rule": "box4",
+      "args": [
+        216928,
+        217078,
+        [
+          "diag",
+          216928,
+          [
+            "and",
+            [
+              "plays",
+              0,
+              "C"
+            ],
+            [
+              "and",
+              [
+                "plays",
+                1,
+                "C"
+              ],
+              [
+                "and",
+                [
+                  "plays",
+                  2,
+                  "C"
+                ],
+                [
+                  "top"
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "refs": []
+    },
+    {
+      "rule": "implTrans",
+      "args": [],
+      "refs": [
+        45,
+        46
+      ]
+    },
+    {
+      "rule": "impS2",
+      "args": [],
+      "refs": [
+        48,
+        47
+      ]
+    },
+    {
+      "rule": "boxMono",
+      "args": [
+        441408,
+        33554432,
+        [
+          "and",
+          [
+            "plays",
+            0,
+            "C"
+          ],
+          [
+            "and",
+            [
+              "plays",
+              1,
+              "C"
+            ],
+            [
+              "and",
+              [
+                "plays",
+                2,
+                "C"
+              ],
+              [
+                "top"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "refs": []
+    },
+    {
+      "rule": "implTrans",
+      "args": [],
+      "refs": [
+        49,
+        50
+      ]
+    },
+    {
+      "rule": "implTrans",
+      "args": [],
+      "refs": [
+        51,
+        40
+      ]
+    },
+    {
+      "rule": "mp",
+      "args": [],
+      "refs": [
+        42,
+        52
+      ]
+    },
+    {
+      "rule": "boxIntro",
+      "args": [
+        216928
+      ],
+      "refs": [
+        53
+      ]
+    },
+    {
+      "rule": "mp",
+      "args": [],
+      "refs": [
+        52,
+        54
+      ]
+    },
+    {
+      "rule": "mp",
+      "args": [],
+      "refs": [
+        13,
+        55
+      ]
+    }
+  ]
+}

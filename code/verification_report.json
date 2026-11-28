@@ -1,0 +1,458 @@
+{
+  "scope": "Finite Python checks. Operational positives replay primitive NPf transcripts. Negatives use exhaustive bounded search for budgets 0..10, the conclusion-size lower bound or NPf soundness. Remaining branches are overapproximated. No Lean kernel is run in Python.",
+  "primitive_certificates": {
+    "profile": "cycle of length 3, threshold 1",
+    "budget": 67108864,
+    "queried_agent": 0,
+    "certified_actions": "CCC",
+    "guard_cost": 235986,
+    "certificate_lines_including_premise_sharing": 57,
+    "calculus_exhaustion": {
+      "maximum_executed_budget": 10,
+      "all_formula_queries_against_independent_0_to_4_census": {
+        "constC": 94,
+        "constD": 94,
+        "search2": 56
+      },
+      "const_C_atomic_proof_minimum_cost": 7
+    },
+    "rejected_mutations": [
+      "one below replayed tree cost",
+      "wrong goal",
+      "hidden source changed",
+      "missing diagonal premise",
+      "forward reference",
+      "program in formula slot",
+      "unsupported nested search branch",
+      "invalid modal K budget"
+    ],
+    "inconclusive_query_possible_C_masks": [
+      2,
+      3
+    ]
+  },
+  "operational": {
+    "counts": {
+      "N=1 with loops and thresholds 0..outdegree+1": 15,
+      "N=2 with loops and thresholds 0..outdegree+1": 1296,
+      "five named three-player graphs, all constant interventions": 135,
+      "nested search/ite full-oracle small-budget queries": 30,
+      "nonempty coalition submissions": 342
+    },
+    "distinct_canonical_source_profiles": 160,
+    "canonical_query_decisions_in_hypothetical_assignments": {
+      "replayed NPf certificate": 620,
+      "soundness in hypothetical outcome": 196,
+      "unresolved branch explored both ways": 59
+    },
+    "conditional_suite": {
+      "constant_only": 26,
+      "with_conditional": 316,
+      "fully_resolved": 300,
+      "inconclusive": 42,
+      "all_outer_approximation_masks_checked": true
+    },
+    "padding": {
+      "budget": 128,
+      "unmodified_guard_size": 11,
+      "padded_guard_size": 146,
+      "before": "CCD",
+      "after": "DCD"
+    },
+    "padding_on_two_K3_blocks": {
+      "budget": 4194304,
+      "vertex": 0,
+      "runs": [
+        {
+          "padded_action": "C",
+          "original_C_mask": 63,
+          "padded_C_mask": 57,
+          "source_size": 4194312,
+          "unaffected_guard_certificate_costs": [
+            310632,
+            310348,
+            310132
+          ]
+        },
+        {
+          "padded_action": "D",
+          "original_C_mask": 56,
+          "padded_C_mask": 56,
+          "source_size": 4194312,
+          "unaffected_guard_certificate_costs": [
+            310632,
+            310348,
+            310132
+          ]
+        }
+      ]
+    }
+  },
+  "small_games": {
+    "N": 3,
+    "loop_free_viable_graph_threshold_configurations": 512,
+    "all_disjoint_defector_shield_assignments": 13824,
+    "LPGG_counts": {
+      "3/2 Nash": 63,
+      "3/2 TU": 63,
+      "2 Nash": 63,
+      "2 TU": 63
+    },
+    "TPGG_thresholds": [
+      1,
+      2
+    ]
+  },
+  "extremal": {
+    "N": 4,
+    "loop_free_viable": {
+      "rigid equality configurations q=2": 3,
+      "rigid equality configurations q=3": 0,
+      "graphs_and_thresholds": 160000,
+      "TU profiles with r=4/2": 19249,
+      "individual tight-predecessor bounds checked q=2": 76996,
+      "TU profiles with r=4/3": 448,
+      "individual tight-predecessor bounds checked q=3": 1792
+    },
+    "equally_optimal_pairings": [
+      [
+        2,
+        1,
+        8,
+        4
+      ],
+      [
+        4,
+        8,
+        1,
+        2
+      ],
+      [
+        8,
+        4,
+        2,
+        1
+      ]
+    ],
+    "nondivisible_and_divisible_witnesses": [
+      {
+        "n": 3,
+        "q": 2,
+        "worst_survival": 0
+      },
+      {
+        "n": 4,
+        "q": 2,
+        "worst_survival": 2
+      },
+      {
+        "n": 4,
+        "q": 3,
+        "worst_survival": 0
+      },
+      {
+        "n": 5,
+        "q": 2,
+        "worst_survival": 2
+      },
+      {
+        "n": 5,
+        "q": 3,
+        "worst_survival": 1
+      },
+      {
+        "n": 5,
+        "q": 4,
+        "worst_survival": 0
+      },
+      {
+        "n": 6,
+        "q": 2,
+        "worst_survival": 4
+      },
+      {
+        "n": 6,
+        "q": 3,
+        "worst_survival": 3
+      },
+      {
+        "n": 6,
+        "q": 4,
+        "worst_survival": 1
+      },
+      {
+        "n": 6,
+        "q": 5,
+        "worst_survival": 0
+      },
+      {
+        "n": 7,
+        "q": 2,
+        "worst_survival": 4
+      },
+      {
+        "n": 7,
+        "q": 3,
+        "worst_survival": 3
+      },
+      {
+        "n": 7,
+        "q": 4,
+        "worst_survival": 2
+      },
+      {
+        "n": 7,
+        "q": 5,
+        "worst_survival": 1
+      },
+      {
+        "n": 7,
+        "q": 6,
+        "worst_survival": 0
+      },
+      {
+        "n": 8,
+        "q": 2,
+        "worst_survival": 6
+      },
+      {
+        "n": 8,
+        "q": 3,
+        "worst_survival": 4
+      },
+      {
+        "n": 8,
+        "q": 4,
+        "worst_survival": 4
+      },
+      {
+        "n": 8,
+        "q": 5,
+        "worst_survival": 2
+      },
+      {
+        "n": 8,
+        "q": 6,
+        "worst_survival": 1
+      },
+      {
+        "n": 8,
+        "q": 7,
+        "worst_survival": 0
+      }
+    ]
+  },
+  "threshold_games": {
+    "N_range": [
+      2,
+      7
+    ],
+    "T": "all integers 1..N-1",
+    "B": 3,
+    "c": 2,
+    "coalition_assignment_threshold_cases": 36048,
+    "violating_exact_sizes": {
+      "complete": "T+1..N",
+      "cycle": "2..N"
+    }
+  },
+  "mixed_deviation": {
+    "rows": [
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        52,
+        3
+      ],
+      [
+        44,
+        3
+      ],
+      [
+        28,
+        3
+      ]
+    ],
+    "multiplier": "2",
+    "defection_probability": "1/8",
+    "singleton_collapse_sizes": [
+      6,
+      6,
+      4,
+      3,
+      3,
+      3
+    ],
+    "draws": [
+      {
+        "programs": "CC",
+        "probability": "49/64",
+        "cooperators": 6
+      },
+      {
+        "programs": "CD",
+        "probability": "7/64",
+        "cooperators": 5
+      },
+      {
+        "programs": "DC",
+        "probability": "7/64",
+        "cooperators": 5
+      },
+      {
+        "programs": "DD",
+        "probability": "1/64",
+        "cooperators": 0
+      }
+    ],
+    "gains": [
+      "1/48",
+      "1/48"
+    ]
+  },
+  "hybrid": {
+    "N": 12,
+    "on_path_cooperators": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "t1_convention": "self-loop",
+    "pure_constant_unilateral_deviations": [
+      {
+        "r": "2",
+        "is_nash_for_t_1_to_12": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "r": "5/2",
+        "is_nash_for_t_1_to_12": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "r": "3",
+        "is_nash_for_t_1_to_12": [
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "r": "4",
+        "is_nash_for_t_1_to_12": [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    ]
+  },
+  "topologies": {
+    "N": 12,
+    "r": 3,
+    "Nash_survival_upper_bound": 8,
+    "rows": [
+      {
+        "name": "Global cycle",
+        "worst_survival": 0,
+        "Nash": true,
+        "TU": false,
+        "assignments_examined": 531441,
+        "edges": 12
+      },
+      {
+        "name": "4-cycles",
+        "worst_survival": 8,
+        "Nash": true,
+        "TU": false,
+        "assignments_examined": 531441,
+        "edges": 12
+      },
+      {
+        "name": "4-cliques",
+        "worst_survival": 8,
+        "Nash": true,
+        "TU": true,
+        "assignments_examined": 531441,
+        "edges": 36
+      },
+      {
+        "name": "6-cliques",
+        "worst_survival": 6,
+        "Nash": true,
+        "TU": true,
+        "assignments_examined": 531441,
+        "edges": 60
+      },
+      {
+        "name": "Complete",
+        "worst_survival": 0,
+        "Nash": true,
+        "TU": true,
+        "assignments_examined": 531441,
+        "edges": 132
+      }
+    ]
+  }
+}

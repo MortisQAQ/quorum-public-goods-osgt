@@ -1,0 +1,250 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[top=19mm,bottom=21mm,left=25mm,right=25mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,tabularx,array,ragged2e,longtable,enumitem}
+\usepackage{xcolor}
+\usepackage{url}
+\definecolor{SourceLink}{HTML}{24506A}
+\usepackage[unicode,colorlinks=true,linkcolor=SourceLink,citecolor=SourceLink,urlcolor=SourceLink,filecolor=SourceLink]{hyperref}
+\urlstyle{tt}
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_\do\.\do\/}
+\makeatother
+\setlength{\emergencystretch}{3em}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.48em}
+\setlist{leftmargin=*,nosep,topsep=.12em,itemsep=.3em}
+\hypersetup{pdfauthor={Jiao Haonan},pdftitle={How Much Cooperation Survives One Fault? Program Equilibrium in Quorum Public-Goods Games}}
+\linespread{1.0}
+\author{Jiao Haonan}
+\makeatletter
+\newcommand{\printauthor}{\@author}
+\makeatother
+\begin{document}
+\pagestyle{plain}
+\begin{center}\setlength{\parskip}{.26em}
+{\LARGE\bfseries How Much Cooperation Survives One Fault? Program Equilibrium in Quorum Public-Goods Games\par}
+{\small\printauthor\enspace\textperiodcentered\enspace\color{black!62}Unpublished research manuscript, 2026\par}
+\end{center}
+\par\smallskip\textbf{Abstract}\par
+Each player contributes to a public good when a public proof system can establish that enough designated neighbors will contribute. A designer wants one withdrawal to cost enough to deter defection, while keeping as many other players as possible contributing after a fault. For $N$ players, rational return $1<r<N$, and positive rational contribution cost, put $q=\lceil N/r\rceil$. Among viable designs that sustain full contribution in Nash equilibrium at all sufficiently large proof budgets, the maximum number of other contributors guaranteed after one arbitrary program replacement is $N-q$ if $q$ divides $N$, and $N-q-1$ otherwise. Both guarantees can be attained with stability against all pure coalitions that can transfer utility. A loopless design with that stability attains $N-q$ only by partitioning the players into unanimous groups of size $q$, with every pair in a group checking one another. For the payoffs studied here, testing stability of the designated full-contribution profile therefore reduces to testing finitely many constant submissions.
+
+\par\medskip\textbf{Three main results at a glance}\par
+\begin{enumerate}
+\item \textbf{The optimum.} Divisibility by $q$ is worth one additional surviving contributor. The faulty player is excluded from the count even if its replacement program contributes.
+\item \textbf{The equality case.} Full transferable-utility (TU) stability needs at least $N(q-1)$ directed edges. At the absolute survival bound, the loopless TU-stable designs are exactly the disjoint bidirected unanimity $q$-cliques.
+\item \textbf{Why programs reduce to graphs.} Record a coalition's realized actions, then replace all its submissions simultaneously by constants returning those actions. At a budget that realizes every constant intervention exactly, coalition actions are preserved and outside cooperation can only increase. This gives a finite test whenever increased outside cooperation preserves a blocking deviation.
+\end{enumerate}
+\section{1. The design problem}
+Take return $r=2$ and contribution cost $c=1$. Both six and five players give $q=3$. The survival column in Table 1 takes the minimum over the replaced vertex and \textbf{every} replacement program, at all sufficiently large budgets for the given design. Nash and full TU stability refer to the designated profile at full contribution. In a unanimity group each player requires every other member to contribute.
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\textbf{Table 1. Two populations with the same deterrence requirement.}\par
+\par\smallskip\begingroup\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}X>{\RaggedRight\arraybackslash}p{.095\linewidth}>{\RaggedRight\arraybackslash}p{.19\linewidth}cc@{}}
+\toprule
+\textbf{Population and design} & \textbf{Directed edges} & \textbf{Guaranteed survivors} & \textbf{Nash} & \textbf{Full TU} \\
+\midrule
+Six, unanimity clique $K_6$ & 30 & 0 & Yes & Yes \\
+Six, directed cycle $C_6$ & 6 & 0 & Yes & No \\
+Six, two directed triangles $C_3^{\sqcup 2}$ & 6 & 3 & Yes & No \\
+Six, two bidirected unanimity triangles $K_3^{\sqcup 2}$ & 12 & 3 & Yes & Yes \\
+Five, three unanimity hubs and two zero-quota players & 12 & 1 & Yes & Yes \\
+\bottomrule\end{tabularx}
+\endgroup\par\smallskip
+\end{minipage}\par
+\textbf{A fault in a triangle.} In either two-triangle design, a constant defector brings down its own triangle. The other triangle never checks that source and keeps contributing even if the replacement has arbitrarily long code. The incentives differ. In a directed triangle, the predecessor of a defector can commit to contribute unconditionally. This pair contains the loss to one contributor. It saves one unit of cost and loses $2r/N=2/3$ in total public benefit, gaining $1/3$ with transfers.
+
+\textbf{A fault among five players.} Each of the three hubs checks all four other players. The two zero-quota players check nobody. A hub fault leaves at least both zero-quota players contributing. A fault at a zero-quota player leaves at least the other one. Constant defection attains both minima.
+
+Why can no five-player design guarantee two survivors? Nash requires every single defection to cost at least three contributions, counting the defector. A guarantee of two survivors would then force the loss from each defection to be exactly three. If the cascade from $v$ reaches $x$, starting with $x$ can affect only vertices already in that cascade. Equal sizes force the two loss sets to coincide. The distinct loss sets would partition five players into triples. Section 4 turns this observation into the sharp bound and shows why coalitions force entire cliques when equality is attained.
+
+Conditional-contribution mechanisms already select a greatest compatible contribution level or action vector \cite{reischmann2018,heitzig2025}. Anchored and heterogeneous cores supply the pruning perspective \cite{bhawalkar2012,chitnis2013,baxter2011,goltsev2006}. In network threshold games, thresholds govern best responses. Here they determine the submitted programs, while the payoff depends on global contribution \cite{langtry2024}. Program equilibrium, including proof-based and simulation-based approaches, supplies the strategic setting \cite{tennenholtz2004,critch2019,critch2022,oesterheld2019,cooper2024}. We implement the greatest feasible contributor set using the bounded-modal rule interface of Duclaux et al. \cite{duclaux2026}. Our design problem combines arbitrary program deviations, tests for coalitions, and sharp survival after a fault. Related work studies mediated coalition stability, the viability of public-good institutions, and clique structure under contagion in network formation \cite{monderer2006,kosfeld2009,bougheas2022}.
+
+\section{2. From submissions to a loss set}
+Each vertex $i$ submits a finite deterministic program. The submissions together form a profile $\pi$. The public prover decides whether a formula has a derivation within its specified transcript budget, using the entire profile. A submitted program may be a constant, a proof search with two continuations, or a conditional on a subprogram's action. Every program has a unique action relative to the prover. A deviation replaces the selected submissions before any actions are evaluated.
+
+An edge $i\to j$ means that $i$ checks whether $j$ contributes. Thus loss propagates toward predecessors. Write $H_i$ for the out-neighbors of $i$, and $\tau_i$ for its quota. The designated program plays $\mathrm C$ if it can prove within $k$ that at least $\tau_i$ distinct neighbors play $\mathrm C$, and plays $\mathrm D$ otherwise. Its guard is a disjunction of conjunctions, one for each quota-sized witness subset in the ordered neighbor list. A design is \textbf{viable} if $\tau_i\le |H_i|$ for every $i$. Zero quotas and self-loops are allowed unless specified otherwise. The edge set restricts the atoms in the designated guards.
+
+Fix disjoint initial defectors $D$ and unconditional cooperators $S$. Starting from $X_0=D$, peel away players who can no longer meet their quota. Exempt the shields in $S$:
+
+\[
+X_{t+1}=X_t\cup\{u\notin S:\ |H_u\setminus X_t|<\tau_u\},\qquad L(D,S)=X_N .
+\]
+The increasing sequence stabilizes by step $N$. The complement is the greatest supported set avoiding $D$, with quota constraints waived at $S$. Write $A_v=L(\{v\},\varnothing)$. Call a budget \textbf{canonical} for the design if, for every disjoint $D,S$, playing constant $\mathrm D$ on $D$, constant $\mathrm C$ on $S$ and the designated quorum programs elsewhere yields precisely $L(D,S)$ as its defector set.
+
+\textbf{B1. Core realization.} For a fixed design, every sufficiently large budget is canonical. At every budget, the following one-sided result also holds: if the initial defectors all fail to contribute and the players outside $D\cup S$ run the designated programs, every vertex in $L(D,S)$ fails to contribute. The source programs on $S$ are unrestricted in this one-sided statement.
+
+\emph{Proof.} Induct on the peeling rounds. Any new vertex has too few neighbors still capable of contributing. Soundness excludes a proof of its guard, so the program defaults to defection.
+
+For the converse with constant interventions, let $U=V\setminus L(D,S)$ and let $\Phi$ be the conjunction asserting that all of $U$ contributes. For each honest $w\in U$, choose $\tau_w$ neighbors in $U$. Project their action atoms from $\Phi$, conjoin them, and inject that witness into the disjunction forming the guard $G_w$. At fixed graph and quotas, the number of lines used and the raw formula sizes apart from budget numerals are bounded independently of $k,D,S$. Every source charged by those atoms is either a constant or an honest program of size $O_{G,\tau}(1+\log k)$. This constructs proofs of $\Phi\to G_w$ of length $O_{G,\tau}(1+\log k)$.
+
+Set $f=\lfloor k/2\rfloor$. Internalize each proof, use bounded modal distribution and weaken the guard budget to $k$. The resulting implication $\Box_f\Phi\to\Box_kG_w$ composes with the search's success rule. For a shield, its constant branch directly gives $\Box_f\Phi\to\mathrm{plays}(w,\mathrm C)$. Conjoining these legs constructs a proof of $\Box_f\Phi\to\Phi$ of length $O_{G,\tau}(1+\log k)$, including the sizes of the modal numerals. For large $k$, bounded Löb gives a derivation of $\Phi$ costing at most $\lfloor k/4\rfloor$. Applying the already constructed $\Phi\to G_w$ then proves each honest guard within $k$, including the final line cost. All bounds are uniform over $D,S$ for the fixed design. The companion gives the explicit coefficients and inequalities. $\square$
+
+\textbf{B2. Simultaneous constant replacement.} At any canonical budget, let a coalition $C$ submit arbitrary programs of this language, and record the resulting action vector $a$. Let $D=\{i\in C:a_i=\mathrm D\}$ and $S=C\setminus D$. Simultaneously replace their submissions by the corresponding constant programs. The new loss set is $L(D,S)$, which is contained in the original defector set, and the action of each member of $C$ agrees with $a$.
+
+\emph{Proof.} In the original outcome the members of $D$ defect. Apply the one-sided part of B1, treating $S$ as exempt from peeling. In the constant profile, canonicity gives exactly $L(D,S)$. The seed vertices remain in the loss set and shields remain outside. This comparison uses two whole profiles. No premise requires a derivation in the original profile to persist after source replacement. $\square$
+
+In a viable design, no peeling occurs without seeds. Thus the designated profile evaluates to full contribution at any canonical budget. Fix any family of coalitions and any blocking predicate at that baseline which remains true when outsiders switch to contribution with member actions held fixed. By B2 every arbitrary block has a constant block. Constants are themselves allowed submissions, so testing only constant interventions is equivalent to testing all pure deviations for that predicate.
+
+\section{3. How much loss deters a deviation?}
+In the linear game an initial contributor who defects and triggers loss $A_v$ gains
+
+\[
+c-\frac{rc}{N}|A_v|.
+\]
+The player saves its contribution cost $c$, but loses its share of the lost public good. In a constant coalition intervention with defector subset $D\subseteq C$ and shields $S=C\setminus D$, write $\ell=|L(D,S)|$. The aggregate gain of the coalition is
+
+\[
+c|D|-\frac{rc}{N}|C|\ell .
+\]
+In the threshold game each player receives $B$ if at least $T$ players contribute. A contributor pays $c$ in either game. The linear public benefit is $rc/N$ times the number of contributors. The threshold reward disappears after a loss of size $\ell$ exactly when $T+\ell>N$.
+
+A unilateral block makes its deviator strictly better off. A \textbf{strict} coalition block improves every member strictly. A \textbf{weak} block improves at least one member strictly and makes none worse off. With unrestricted transfers within a coalition, a \textbf{TU} block increases the sum of member payoffs. A cap $m$ allows nonempty coalitions of size at most $m$. At $m=0$ all capped stability tests impose no blocking constraints on an evaluated baseline.
+
+\textbf{E1. Equilibrium characterizations.} Let $N>0$. Fix a viable design and \textbf{any canonical budget for that design}. Table 2 gives the criteria for stability of the designated profile at full contribution. Linear payoff parameters $r,c>0$ and threshold payoff parameters $0<c<B$ are rational, and $T\in\{0,\ldots,N\}$. In cartel tests use every nonempty $C$ of size at most $m$ and every nonempty $D\subseteq C$.
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\textbf{Table 2. Exact tests at a canonical budget.}\par
+\par\smallskip\begingroup\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{.115\linewidth}>{\RaggedRight\arraybackslash}p{.35\linewidth}>{\RaggedRight\arraybackslash}X@{}}
+\toprule
+\textbf{Payoff} & \textbf{Stability and cap} & \textbf{Criterion} \\
+\midrule
+Linear & Nash, strict-strong, or strict or weak stability with $m\ge1$ & $r\lvert A_v\rvert\ge N$ for every $v$ \\
+Linear & TU with cap $m$ & $\lvert C\rvert r\lvert L(D,C\setminus D)\rvert\ge N\lvert D\rvert$ for every such pair $C,D$ \\
+Threshold & Nash, strict-strong, or strict stability with $m\ge1$ & $T+\lvert A_v\rvert>N$ for every $v$ \\
+Threshold & Weak or TU with cap $m$ & $T+\lvert L(D,C\setminus D)\rvert>N$ for every such pair $C,D$ \\
+\bottomrule\end{tabularx}
+\endgroup\par\smallskip
+\end{minipage}\par
+\emph{Proof.} In both games each member's payoff is nondecreasing in outside contributions when member actions are fixed. Apply B2. A constant intervention with $D=\varnothing$ leaves full contribution. If the linear game has positive losses, any member still contributing loses strictly. A strict or weak block therefore requires all members to defect. Its unshielded loss contains $A_v$ for each defecting member $v$, so the singleton condition rules out such a block. If the condition fails, a singleton blocks. The sum of gains gives the linear TU row, including equality.
+
+In the threshold game, losing the reward costs every member $B$, more than any saving. If the reward survives, the defectors gain $c$ and the shields break even. This gives the weak and TU tests. A strict block requires every member to defect and the reward to survive. Containment of singleton losses gives the strict test, and a failed singleton test gives a block. $\square$
+
+\textbf{E2. Joint eventual version.} For fixed $G,\tau$, one cutoff works for all larger budgets, all admissible payoff parameters in both games, and all indicated caps. Take the cutoff in B1 and apply E1.
+
+\section{4. Optimal resilience and rigidity}
+\textbf{R1. Sharp resilience against arbitrary replacement.} Assume rational $1<r<N$ and $c>0$. Put $q=\lceil N/r\rceil$. A viable design guarantees $s$ if there exists a cutoff $K$ such that for every $k\ge K$ the designated profile sustains full contribution in Nash equilibrium, and for every vertex $v$ and every replacement program at $v$ at least $s$ vertices other than $v$ contribute. The maximum guarantee is
+
+\[
+s^*(N,r)=
+\begin{cases}
+N-q,&q\mid N,\\
+N-q-1,&q\nmid N .
+\end{cases}
+\]
+Each value is attained by a design with full TU stability at all sufficiently large budgets. The replacement can depend on $k$, can have arbitrary finite source length, and can itself contribute.
+
+\textbf{The upper bound.} Take a budget above both the design's guarantee cutoff and the canonicity cutoff. Constant defection is an admissible replacement, so $N-|A_v|$ bounds the guarantee from above for each $v$. E1 gives $|A_v|\ge q$. If the guarantee is $N-q$, all $|A_v|=q$. When $x\in A_v$, the stable set $A_v$ contains the seed $x$, so $A_x\subseteq A_v$. Equal cardinalities give equality. Conversely $A_x=A_v$ implies $x\in A_v$ by extensivity. The fibers of $v\mapsto A_v$ partition $V$ into $q$-element blocks. If $q$ does not divide $N$, some singleton loss is at least $q+1$.
+
+\textbf{Two constructions.} When $q$ divides $N$, use disjoint $q$-cliques, with both arcs between each pair of distinct vertices in a block and quota $q-1$. Constant defection removes its block. Otherwise, choose $q$ hubs, each with quota $N-1$ and checking every other vertex. The remaining vertices have no outgoing edges and quota zero. The singleton loss is exactly the union of the hubs and the seed. A peripheral seed realizes $q+1$ losses.
+
+\textbf{Why cartels cannot gain.} In either construction, given disjoint $D,S$ with $D\ne\varnothing$, all unshielded members of some $q$-set are lost. In the clique design take a block hit by a defector. In the hub design take the hubs. Put $d=|D|$, $z=|S|$, $m=d+z$, and $\ell=|L(D,S)|$. Then $d\le\ell$ and $q\le\ell+z$. If $m\ge q$, then $m\ell\ge qd$. If $m<q$, then
+
+\[
+m\ell\ge m(q-z)=qd+z(q-m)\ge qd.
+\]
+Since $rq\ge N$, the TU test in E1 follows. This argument permits coalitions spanning any number of blocks.
+
+\textbf{R2. Isolation from a replaced source.} Suppose no vertex in $V\setminus A_v$ has $v$ among its declared out-neighbors, for any $v$. Then every member of $V\setminus A_v$ contributes after any replacement at $v$, uniformly at sufficiently large budgets.
+
+\emph{Proof.} Use $V\setminus A_v$ as the supported set in the completeness argument of B1. Its members still run the designated programs. Its quotas are supported within the set, and every source charged by any of its guards is an unchanged honest program, by the isolation hypothesis. Thus the budget estimate is independent of the replacement. This argument applies to the unaffected blocks and to the surviving zero-quota vertices, respectively, in the two constructions. It also establishes the arbitrary-code guarantee for the two directed triangles of Table 1. The upper bound from constant defection and this lower bound prove R1. $\square$
+
+\textbf{R3. Edge lower bound and equality case.} Under the payoff assumptions of R1, consider a viable fully TU-stable design at a canonical budget. Each vertex has at least $q-1$ distinct predecessors whose quota requires every neighbor to contribute. Consequently
+
+\[
+|E|=\sum_{u\in V}|H_u|\ge N(q-1).
+\]
+If the graph is loopless and $|A_v|\le q$ for every $v$, every quota is unanimity, all $|A_v|=q$, and $u\to v$ holds exactly when $u\ne v$ and $A_u=A_v$. The designs satisfying these hypotheses are precisely disjoint bidirected unanimity $q$-cliques up to relabeling. This applies to a loopless fully TU-stable design attaining the absolute guarantee $N-q$, because constant defection is among the allowed faults.
+
+\emph{Proof.} For a seed $v$, call a vertex $u\ne v$ a \emph{tight predecessor} if $v\in H_u$ and $\tau_u=|H_u|$. Shield all these predecessors and defect at $v$. Every remaining vertex has enough neighbors after removing $v$, so the loss is one. The linear TU inequality forces this cartel to have size at least $q$. This yields the predecessor bound, and summing gives the edge bound.
+
+Without shielding, the tight predecessors of $v$ enter $A_v$ in the first round. If $|A_v|\le q$, they and $v$ exhaust the closure, with equality in size. The partition argument shows that membership in a closure is equivalent to equality of closures. Since $q\ge2$, every $u$ belongs to the closure of another vertex in its block. Thus every vertex is tight. Looplessness then forces edges to follow the predecessor identity, exactly the distinct pairs in each block. The clique construction proves the converse and attains equality in the edge count. $\square$
+
+\section{5. Scope}
+\textbf{S1. Source access.} On the directed three-cycle, changing only player 2's source from the designated program to constant defection reverses player 0's action at sufficiently large budgets. Player 0 sees its own and player 1's source in either case. Hence no function of that one-hop source view can agree with the public-profile evaluator at fuel two on all profiles. Also, in the nondivisible construction one may complete the \emph{declared} graph and keep the quotas. Hub neighborhoods are unchanged, and a zero-quota player has a single empty witness irrespective of its neighbors, so its guard remains literally $\top\lor\bot$. The assigned programs, and all profiles after any specified replacement, are identical. This deduction from the definitions gives a strongly connected declared graph. The nondivisible optimizer classification, connectivity of the actual guard-mention graph, and attainment with strictly positive quotas on loopless graphs remain open here.
+
+\textbf{S2. Proof length and padding.} The budget bounds derivation length. It gives no runtime promise for the classical proof search. For every $k\ge64$, a source of size $3k+1$ that always defects can flip a flat quorum search by replacing a constant defector. The neighbors' actions are unchanged and the quorum is true. The padded source raises the guard's own size above the budget, so no proof fits. The completeness cutoff depends on the graph, whose guards may list combinatorially many witnesses. An arithmetic translation with verified proof-length overhead remains open.
+
+\textbf{S3. Determinism and lotteries.} Every pure submission in this model has a unique outcome. An external lottery changes the deviation space. Two members of a six-player coalition can independently submit constant defection with probability $p$ and constant contribution otherwise, improving each member's expected payoff even at a pure strict-strong equilibrium. Appendix C computes the gain and specifies the design.
+
+\section{Appendix A. Clique and cycle comparisons}
+\textbf{A1. Linear games.} For each design below, take a budget canonical for that design.
+
+\begin{itemize}
+\item For a loopless complete unanimity graph with $N\ge2$, a constant defector brings down all unshielded vertices. If $d>0$ defectors and $z$ shields deviate, then $\ell=N-z$ and $(d+z)(N-z)-Nd=z(N-d-z)\ge0$. Full TU stability follows for $r\ge1$ and $c>0$. If $N\ge3$ and the uniform quota is at most $N-2$, every other player still meets its quota after one constant defection. Then $|A_v|=1$, the others all contribute, and Nash fails for $0<r<N$, $c>0$.
+\item On $b\ge1$ disjoint directed $s$-cycles with $s\ge2$, quota one, and $N=bs$, a constant fault loses exactly its cycle. For $r,c>0$, Nash and strict-strong stability each hold iff $rs\ge N$. Shielding the predecessor of one defector limits loss to one, and the pair gains $c(1-2r/N)$ in total when $2r<N$. The case $b=1$ is the global cycle. With an arbitrary replacement, the other cycles stay contributing by R2.
+\item For disjoint bidirected unanimity $s$-cliques with $s\ge2$, a constant fault loses its block. If $rs\ge N$ with $r,c>0$, the shield-certificate argument of R1 with $s$ in place of $q$ proves full TU stability even for cartels crossing blocks. R2 controls arbitrary replacements elsewhere. These specializations and the clique and cycle edge counts yield the six-player rows in Table 1. The five-player hub row is the nondivisible construction in R1.
+\end{itemize}
+\textbf{A2. Threshold games.} Let $N\ge2$, $1\le T<N$ and $0<c<B$. For each design use a budget canonical for that design. The complete unanimity graph and directed quota-one cycle are both Nash because a single defection removes everyone. On the complete graph the reward survives a nonempty defector set only if at least $T$ shields commit to contribute. Thus precisely caps $m\le T$ deter weak and TU blocks. On a directed cycle a defector and its shielded predecessor preserve $N-1$ contributions, enough for the reward, so precisely caps $m\le1$ deter weak and TU blocks. The first blocking sizes are $T+1$ and $2$. At $T=0$ the reward is unconditional and no viable full-contribution Nash profile of this designated form exists for $N>0$. At $T=N$, any nonempty defecting set destroys the reward, so all four tests in Table 2 hold.
+
+\section{Appendix B. Participation and topology data}
+\textbf{A3. Participation cutoff.} Let $1\le t\le N$ and take rational $1<r<N$, $c>0$. The designated $t$ vertices form a quota-one directed cycle, using a self-loop at $t=1$. Designated outsiders submit constant $\mathrm D$. At every sufficiently large budget the hybrid produces $t$ contributors and is Nash iff $rt\ge N$. For a cycle member who deviates and defects, all cycle contributions disappear. A cycle member who still contributes cannot increase the count. An outsider's unilateral contribution adds at most one, and its public benefit $rc/N$ is less than $c$. Continued defection by an outsider cannot increase the total contribution above $t$.
+
+In fact the maximum number of contributors over all pure Nash profiles with the outsiders fixed to constant defection is $t$ for $rt\ge N$ and zero otherwise. In any Nash profile, a contributing player could guarantee a nonnegative payoff by submitting constant $\mathrm D$. Its original payoff therefore requires at least $N/r$ contributors. If $rt<N$ that requirement is impossible, and all-constant defection attains zero. If $rt\ge N$, the hybrid attains $t$.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\centering\includegraphics[width=.94\linewidth]{../figures/fig1_phase_transition.pdf}
+\par\smallskip\RaggedRight\small \textbf{Figure 1.} Nash stability of the designated hybrid for $N=12$. For $r=2,5/2,3,4$, the first stable cycle sizes are $6,5,4,3$, respectively. The designated hybrid has $t$ contributors in every column. \href{run:../code/verification_report.json}{Verified data}
+\end{minipage}\par\medskip
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\centering\includegraphics[width=.94\linewidth]{../figures/fig2_resilience_pareto.pdf}
+\par\smallskip\RaggedRight\small \textbf{Figure 2.} At $N=12$, $r=3$, the global directed cycle, four-cycles, four-cliques, six-cliques, and the complete graph have worst-case survival $0,8,8,6,0$, respectively, after \textbf{one constant D replacement}. All five pass every singleton Nash test. TU stability holds for the clique designs. The four-cliques attain the sharp upper bound of eight. \href{run:../code/verification_report.json}{Verified data}
+\end{minipage}\par\medskip
+\section{Appendix C. Independent submissions in the six-player example}
+\textbf{A4. Lottery witness.} Set $N=6$, $r=2$, and rational $c>0$. Players 0 and 1 check one another. Player 2 checks 0 and 1 and needs only one. Players 3, 4, and 5 each check player 2 and both other members of their triple, with quota three. Deleting 0 or 1 loses both, then 2, then the triple. Deleting 2 loses it and the triple. Deleting a triple member loses exactly that triple. The singleton loss sizes are $(6,6,4,3,3,3)$. By E1 the all-quorum profile is pure strict-strong at a canonical budget.
+
+Only players 0 and 1 randomize, independently submitting constant defection with rational probability $0<p<1/4$ and constant contribution otherwise. Their four draws produce losses $\varnothing,\{0\},\{1\},V$, since an unconditional cooperator in the pair holds player 2 in the core. A member's gains when it alone defects, when its partner alone defects, and when both defect are $2c/3,-c/3,-c$, respectively. Its expected gain is
+
+\[
+p(1-p)\frac{2c}{3}-(1-p)p\frac{c}{3}-p^2c=\frac{cp(1-4p)}{3}>0 .
+\]
+\section{Appendix D. Verification map}
+The labels used above locate the precise formal counterparts below. The table groups deductions under the statements they use. The \href{run:../companion/paper.md}{companion} gives the calculus and reproduction steps.
+
+\par\smallskip\begingroup\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{0.085\linewidth}>{\RaggedRight\arraybackslash}p{0.224\linewidth}>{\RaggedRight\arraybackslash}p{0.394\linewidth}>{\RaggedRight\arraybackslash}p{0.242\linewidth}@{}}
+\toprule
+\textbf{Label} & \textbf{Key hypotheses or scope} & \textbf{Lean declarations} & \textbf{Module path} \\
+\midrule\endhead
+\bottomrule\endfoot
+§2 & Finite syntax and public profile & \href{run:../lean/OpenSourceGames/NPlayerEngine.lean}{\nolinkurl{OSGT.NProg}}, \href{run:../lean/OpenSourceGames/NPlayerEngine.lean}{\nolinkurl{OSGT.Profile}}, \href{run:../lean/OpenSourceGames/NPlayerEngine.lean}{\nolinkurl{OSGT.neval}}, \href{run:../lean/OpenSourceGames/NPlayerEngine.lean}{\nolinkurl{OSGT.proofSearch}}, \href{run:../lean/OpenSourceGames/NPlayerEngine.lean}{\nolinkurl{OSGT.evaluatesTo_exists}}, \href{run:../lean/OpenSourceGames/NPlayerEngine.lean}{\nolinkurl{OSGT.evaluatesTo_unique}}, \href{run:../lean/OpenSourceGames/NPlayerEngine.lean}{\nolinkurl{OSGT.quorumGuard}}, \href{run:../lean/OpenSourceGames/NPlayerEngine.lean}{\nolinkurl{OSGT.quorumBot_isGraphLocal}} & \href{run:../lean/OpenSourceGames/NPlayerEngine.lean}{\nolinkurl{lean/OpenSourceGames/NPlayerEngine.lean}} \\
+§2 & Directed graph and peeling & \href{run:../lean/OpenSourceGames/TransparencyGraph.lean}{\nolinkurl{OSGT.DirGraph}}, \href{run:../lean/OpenSourceGames/TransparencyGraph.lean}{\nolinkurl{OSGT.shieldCollapse}}, \href{run:../lean/OpenSourceGames/TransparencyGraph.lean}{\nolinkurl{OSGT.shieldCollapse_fixed}}, \href{run:../lean/OpenSourceGames/TransparencyGraph.lean}{\nolinkurl{OSGT.shieldCore}}, \href{run:../lean/OpenSourceGames/TransparencyGraph.lean}{\nolinkurl{OSGT.subset_shieldCore_of_closed}} & \href{run:../lean/OpenSourceGames/TransparencyGraph.lean}{\nolinkurl{lean/OpenSourceGames/TransparencyGraph.lean}} \\
+B1 & Any budget, seeds fail to contribute & \href{run:../lean/OpenSourceGames/CoreEquivalence.lean}{\nolinkurl{OSGT.shieldCascade_no_playC}} & \href{run:../lean/OpenSourceGames/CoreEquivalence.lean}{\nolinkurl{lean/OpenSourceGames/CoreEquivalence.lean}} \\
+B1 & One cutoff at fixed $G,	au$ & \href{run:../lean/OpenSourceGames/CoreEquivalence.lean}{\nolinkurl{OSGT.graphSyntaxBound}}, \href{run:../lean/OpenSourceGames/CoreEquivalence.lean}{\nolinkurl{OSGT.shieldCore_completeness}}, \href{run:../lean/OpenSourceGames/CoreEquivalence.lean}{\nolinkurl{OSGT.theorem1_exact_core_equivalence}} & \href{run:../lean/OpenSourceGames/CoreEquivalence.lean}{\nolinkurl{lean/OpenSourceGames/CoreEquivalence.lean}} \\
+B2 & Canonical budget, arbitrary coalition submissions & \href{run:../lean/OpenSourceGames/Replacement.lean}{\nolinkurl{OSGT.CanonicalAt}}, \href{run:../lean/OpenSourceGames/Replacement.lean}{\nolinkurl{OSGT.constant_replacement}} & \href{run:../lean/OpenSourceGames/Replacement.lean}{\nolinkurl{lean/OpenSourceGames/Replacement.lean}} \\
+B2 & Viability and outsider-monotone blocking & \href{run:../lean/OpenSourceGames/Replacement.lean}{\nolinkurl{OSGT.MonotoneBlock}}, \href{run:../lean/OpenSourceGames/Replacement.lean}{\nolinkurl{OSGT.stable_iff_canonical}} & \href{run:../lean/OpenSourceGames/Replacement.lean}{\nolinkurl{lean/OpenSourceGames/Replacement.lean}} \\
+E1 & Rational payoff definitions & \href{run:../lean/OpenSourceGames/Payoffs.lean}{\nolinkurl{OSGT.linearPGG}}, \href{run:../lean/OpenSourceGames/Payoffs.lean}{\nolinkurl{OSGT.thresholdPGG}} & \href{run:../lean/OpenSourceGames/Payoffs.lean}{\nolinkurl{lean/OpenSourceGames/Payoffs.lean}} \\
+E1 & Unilateral, strict, weak, and TU stability & \href{run:../lean/OpenSourceGames/PublicGoods.lean}{\nolinkurl{OSGT.IsProgramNash}}, \href{run:../lean/OpenSourceGames/PublicGoods.lean}{\nolinkurl{OSGT.IsStrictStrongProgramEq}}, \href{run:../lean/OpenSourceGames/PublicGoods.lean}{\nolinkurl{OSGT.IsWeakMStrongProgramEq}}, \href{run:../lean/OpenSourceGames/PublicGoods.lean}{\nolinkurl{OSGT.IsTUMStrongProgramEq}} & \href{run:../lean/OpenSourceGames/PublicGoods.lean}{\nolinkurl{lean/OpenSourceGames/PublicGoods.lean}} \\
+E1 & Canonical and viable, $N>0$, linear parameters & \href{run:../lean/OpenSourceGames/Equilibria.lean}{\nolinkurl{OSGT.linear_equilibria_iff}}, \href{run:../lean/OpenSourceGames/Equilibria.lean}{\nolinkurl{OSGT.linear_tu_iff}}, \href{run:../lean/OpenSourceGames/Equilibria.lean}{\nolinkurl{OSGT.linear_weak_iff}} & \href{run:../lean/OpenSourceGames/Equilibria.lean}{\nolinkurl{lean/OpenSourceGames/Equilibria.lean}} \\
+E1 & Canonical and viable, threshold parameters & \href{run:../lean/OpenSourceGames/Equilibria.lean}{\nolinkurl{OSGT.threshold_nash_strict_iff}}, \href{run:../lean/OpenSourceGames/Equilibria.lean}{\nolinkurl{OSGT.threshold_coalitions_iff}} & \href{run:../lean/OpenSourceGames/Equilibria.lean}{\nolinkurl{lean/OpenSourceGames/Equilibria.lean}} \\
+E1 & Payoff identities and blocking & \href{run:../lean/OpenSourceGames/PayoffAlgebra.lean}{\nolinkurl{OSGT.linear_payoffChange}}, \href{run:../lean/OpenSourceGames/PayoffAlgebra.lean}{\nolinkurl{OSGT.threshold_payoffChange}} & \href{run:../lean/OpenSourceGames/PayoffAlgebra.lean}{\nolinkurl{lean/OpenSourceGames/PayoffAlgebra.lean}} \\
+E2 / E1 & One cutoff, all admissible parameters and caps & \href{run:../lean/OpenSourceGames/MainResults.lean}{\nolinkurl{OSGT.eventual_program_characterizations}}, \href{run:../lean/OpenSourceGames/MainResults.lean}{\nolinkurl{OSGT.eventual_strict_capped_characterizations}} & \href{run:../lean/OpenSourceGames/MainResults.lean}{\nolinkurl{lean/OpenSourceGames/MainResults.lean}} \\
+R1 & $1<r<N$, $c>0$. Maximize over viable eventual Nash designs; $\exists G,\tau,K\,\forall k\ge K\,\forall v,p$. Exclude $v$. & \href{run:../lean/OpenSourceGames/ExtremalByzantine.lean}{\nolinkurl{OSGT.ByzantineSurvivalAtLeast}}, \href{run:../lean/OpenSourceGames/ExtremalByzantine.lean}{\nolinkurl{OSGT.extremal_byzantine_survival}} & \href{run:../lean/OpenSourceGames/ExtremalByzantine.lean}{\nolinkurl{lean/OpenSourceGames/ExtremalByzantine.lean}} \\
+R1 & Equal loss sizes, divisible and nondivisible constructions & \href{run:../lean/OpenSourceGames/Extremal.lean}{\nolinkurl{OSGT.dvd_of_uniform_singleton_loss}}, \href{run:../lean/OpenSourceGames/Extremal.lean}{\nolinkurl{OSGT.modularClique_shieldCertificate}}, \href{run:../lean/OpenSourceGames/Extremal.lean}{\nolinkurl{OSGT.unanimityHub_shieldCertificate}}, \href{run:../lean/OpenSourceGames/Extremal.lean}{\nolinkurl{OSGT.unanimityHub_collapse_singleton}}, \href{run:../lean/OpenSourceGames/Extremal.lean}{\nolinkurl{OSGT.ShieldCertificate.linear_shield_inequality}} & \href{run:../lean/OpenSourceGames/Extremal.lean}{\nolinkurl{lean/OpenSourceGames/Extremal.lean}} \\
+R2 & No singleton-core survivor has an edge to the fault & \href{run:../lean/OpenSourceGames/ExtremalByzantine.lean}{\nolinkurl{OSGT.SingletonFaultIsolated}}, \href{run:../lean/OpenSourceGames/ExtremalByzantine.lean}{\nolinkurl{OSGT.modularClique_fault_isolated}}, \href{run:../lean/OpenSourceGames/ExtremalByzantine.lean}{\nolinkurl{OSGT.unanimityHub_fault_isolated}}, \href{run:../lean/OpenSourceGames/ExtremalByzantine.lean}{\nolinkurl{OSGT.isolated_survives_arbitrary_code}} & \href{run:../lean/OpenSourceGames/ExtremalByzantine.lean}{\nolinkurl{lean/OpenSourceGames/ExtremalByzantine.lean}} \\
+R3 & Viability, $r>0$, full linear TU test & \href{run:../lean/OpenSourceGames/Rigidity.lean}{\nolinkurl{OSGT.tightPredecessors}}, \href{run:../lean/OpenSourceGames/Rigidity.lean}{\nolinkurl{OSGT.tight_predecessor_firewall}}, \href{run:../lean/OpenSourceGames/Rigidity.lean}{\nolinkurl{OSGT.tu_minimum_tight_indegree}}, \href{run:../lean/OpenSourceGames/Rigidity.lean}{\nolinkurl{OSGT.tu_minimum_edges}} & \href{run:../lean/OpenSourceGames/Rigidity.lean}{\nolinkurl{lean/OpenSourceGames/Rigidity.lean}} \\
+R3 & Full TU, canonical budget, loopless, $\lvert A_v\rvert\le q$ for all $v$ & \href{run:../lean/OpenSourceGames/Rigidity.lean}{\nolinkurl{OSGT.tu_optimal_graph_rigidity}}, \href{run:../lean/OpenSourceGames/Rigidity.lean}{\nolinkurl{OSGT.program_optimal_graph_rigidity}} & \href{run:../lean/OpenSourceGames/Rigidity.lean}{\nolinkurl{lean/OpenSourceGames/Rigidity.lean}} \\
+S1 & Same sources at distance at most one; complete declared graph deduction uses guard syntax & \href{run:../lean/OpenSourceGames/Visibility.lean}{\nolinkurl{OSGT.SameOneHopView}}, \href{run:../lean/OpenSourceGames/Visibility.lean}{\nolinkurl{OSGT.threeCycle_same_view_opposite_actions}}, \href{run:../lean/OpenSourceGames/Visibility.lean}{\nolinkurl{OSGT.no_oneHop_factorization}} & \href{run:../lean/OpenSourceGames/Visibility.lean}{\nolinkurl{lean/OpenSourceGames/Visibility.lean}} \\
+S1 & Definitions used for the declared graph deduction & \href{run:../lean/OpenSourceGames/Extremal.lean}{\nolinkurl{OSGT.unanimityHubGraph}}, \href{run:../lean/OpenSourceGames/Extremal.lean}{\nolinkurl{OSGT.unanimityHubQuorum}} & \href{run:../lean/OpenSourceGames/Extremal.lean}{\nolinkurl{lean/OpenSourceGames/Extremal.lean}} \\
+S2 & Oversize guard; padding witness for every $k\ge64$ & \href{run:../lean/OpenSourceGames/Visibility.lean}{\nolinkurl{OSGT.overbudget_search_defaults}}, \href{run:../lean/OpenSourceGames/Visibility.lean}{\nolinkurl{OSGT.paddedDefector_size}}, \href{run:../lean/OpenSourceGames/Visibility.lean}{\nolinkurl{OSGT.padding_true_quorum_flips_action}} & \href{run:../lean/OpenSourceGames/Visibility.lean}{\nolinkurl{lean/OpenSourceGames/Visibility.lean}} \\
+S3 / A4 & Canonical budget, $N=6$, $r=2$, $c>0$, $0<p<1/4$ & \href{run:../lean/OpenSourceGames/Mixed.lean}{\nolinkurl{OSGT.MixedExample.graph}}, \href{run:../lean/OpenSourceGames/Mixed.lean}{\nolinkurl{OSGT.MixedExample.quorum}}, \href{run:../lean/OpenSourceGames/Mixed.lean}{\nolinkurl{OSGT.MixedExample.four_outcomes}}, \href{run:../lean/OpenSourceGames/Mixed.lean}{\nolinkurl{OSGT.MixedExample.expected_gain}}, \href{run:../lean/OpenSourceGames/Mixed.lean}{\nolinkurl{OSGT.MixedExample.pure_strong_and_mixed_improvement}} & \href{run:../lean/OpenSourceGames/Mixed.lean}{\nolinkurl{lean/OpenSourceGames/Mixed.lean}} \\
+Table 1 / A1 & Canonical for each linear complete design & \href{run:../lean/OpenSourceGames/TopologicalEquilibria.lean}{\nolinkurl{OSGT.linear_complete_unanimity}}, \href{run:../lean/OpenSourceGames/TopologicalEquilibria.lean}{\nolinkurl{OSGT.linear_complete_fault_tolerant}} & \href{run:../lean/OpenSourceGames/TopologicalEquilibria.lean}{\nolinkurl{lean/OpenSourceGames/TopologicalEquilibria.lean}} \\
+Table 1 / A1 & Directed cycles, $b\ge1$, $s\ge2$ & \href{run:../lean/OpenSourceGames/ModularTopology.lean}{\nolinkurl{OSGT.modularCycleGraph_outDegree}}, \href{run:../lean/OpenSourceGames/ModularTopology.lean}{\nolinkurl{OSGT.modularCycle_fault_outcome}}, \href{run:../lean/OpenSourceGames/ModularTopology.lean}{\nolinkurl{OSGT.modularCycle_program_equilibria}} & \href{run:../lean/OpenSourceGames/ModularTopology.lean}{\nolinkurl{lean/OpenSourceGames/ModularTopology.lean}} \\
+Table 1 / Fig. 2 & Clique and hub counts use the graph definitions & \href{run:../lean/OpenSourceGames/TransparencyGraph.lean}{\nolinkurl{OSGT.completeGraph_outDegree}}, \href{run:../lean/OpenSourceGames/TransparencyGraph.lean}{\nolinkurl{OSGT.modularCliqueGraph_outDegree}}, \href{run:../lean/OpenSourceGames/TransparencyGraph.lean}{\nolinkurl{OSGT.completeGraph_unanimity_shieldCollapse}}, \href{run:../lean/OpenSourceGames/TransparencyGraph.lean}{\nolinkurl{OSGT.modularCliqueGraph_collapse_singleton}} & \href{run:../lean/OpenSourceGames/TransparencyGraph.lean}{\nolinkurl{lean/OpenSourceGames/TransparencyGraph.lean}} \\
+Table 1 / Fig. 2 & Clique loss and TU certificate & \href{run:../lean/OpenSourceGames/Extremal.lean}{\nolinkurl{OSGT.modularClique_shieldCertificate}} & \href{run:../lean/OpenSourceGames/Extremal.lean}{\nolinkurl{lean/OpenSourceGames/Extremal.lean}} \\
+A2 & Separate canonical budgets, $N\ge2$, $1\le T<N$, $0<c<B$ & \href{run:../lean/OpenSourceGames/TopologicalEquilibria.lean}{\nolinkurl{OSGT.threshold_complete_separation}}, \href{run:../lean/OpenSourceGames/TopologicalEquilibria.lean}{\nolinkurl{OSGT.threshold_cycle_separation}} & \href{run:../lean/OpenSourceGames/TopologicalEquilibria.lean}{\nolinkurl{lean/OpenSourceGames/TopologicalEquilibria.lean}} \\
+A3 / Fig. 1 & $1\le t\le N$, $1<r<N$, $c>0$, outsiders fixed to constant D & \href{run:../lean/OpenSourceGames/Hybrid.lean}{\nolinkurl{OSGT.hybrid_evaluates}}, \href{run:../lean/OpenSourceGames/Hybrid.lean}{\nolinkurl{OSGT.hybrid_nash_iff}}, \href{run:../lean/OpenSourceGames/Hybrid.lean}{\nolinkurl{OSGT.nash_cooperator_participation}}, \href{run:../lean/OpenSourceGames/Hybrid.lean}{\nolinkurl{OSGT.constant_defection_nash}}, \href{run:../lean/OpenSourceGames/Hybrid.lean}{\nolinkurl{OSGT.max_equilibrium_participation}} & \href{run:../lean/OpenSourceGames/Hybrid.lean}{\nolinkurl{lean/OpenSourceGames/Hybrid.lean}} \\
+\end{longtable}
+\endgroup\par\smallskip
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

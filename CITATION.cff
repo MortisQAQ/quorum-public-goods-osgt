@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this software or its formalization, please cite it as below."
+type: software
+title: "How Much Cooperation Survives One Fault? Program Equilibrium in Quorum Public-Goods Games"
+authors:
+  - given-names: Haonan
+    family-names: Jiao
+repository-code: "https://github.com/MortisQAQ/quorum-public-goods-osgt"
+license: MIT
+references:
+  - type: unpublished
+    title: "Formalization, Transparency, and Collusion in Open-Source Game Theory"
+    authors:
+      - given-names: Colomban
+        family-names: Duclaux
+      - given-names: Riccardo
+        family-names: Formenti
+      - given-names: Pepijn
+        family-names: Cobben
+      - given-names: Terry Jingchen
+        family-names: Zhang
+      - given-names: Bernhard
+        family-names: Schölkopf
+      - given-names: Zhijing
+        family-names: Jin
+    year: 2026
+    url: "https://arxiv.org/abs/2611.33193"
+    repository-code: "https://github.com/ColombanD/open-source-game-theory"

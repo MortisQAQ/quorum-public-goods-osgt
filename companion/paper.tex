@@ -1,0 +1,185 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[top=19mm,bottom=21mm,left=25mm,right=25mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,tabularx,array,ragged2e,longtable,enumitem}
+\usepackage{xcolor}
+\usepackage{url}
+\definecolor{SourceLink}{HTML}{24506A}
+\usepackage[unicode,colorlinks=true,linkcolor=SourceLink,citecolor=SourceLink,urlcolor=SourceLink,filecolor=SourceLink]{hyperref}
+\urlstyle{tt}
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_\do\.\do\/}
+\makeatother
+\setlength{\emergencystretch}{3em}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.48em}
+\setlist{leftmargin=*,nosep,topsep=.12em,itemsep=.3em}
+\hypersetup{pdfauthor={Jiao Haonan},pdftitle={Checking Bounded Proofs in Quorum Public-Goods Games}}
+\linespread{1.0}
+\author{Jiao Haonan}
+\makeatletter
+\newcommand{\printauthor}{\@author}
+\makeatother
+\begin{document}
+\pagestyle{plain}
+\begin{center}\setlength{\parskip}{.26em}
+{\LARGE\bfseries Checking Bounded Proofs in Quorum Public-Goods Games\par}
+{\small\printauthor\enspace\textperiodcentered\enspace\color{black!62}Verification companion, 2026\par}
+\end{center}
+\section{A three-cycle in 57 proof lines}
+At proof budget $67{,}108{,}864=2^{26}$, the submitted three-cycle with quota one admits a 57-line certificate. Its last line proves \textbf{player 0's guard}, $((\mathrm{plays}(1,C)\land\top)\lor\bot)$, at derivation-tree cost 235,986. The JSON records the submitted programs, query, budget, cost, and derivation. The independent operational check supplies the action vector $(C,C,C)$. \href{run:../code/example_npf_certificate.json}{Certificate}\enspace \href{run:../code/verification_report.json}{Run data}
+
+For kernel replay the translator emits a Lean program profile and bounded formula abbreviations. Each referenced line becomes a local proof of its inferred judgment via the corresponding primitive constructor. Repeated references enter the rule's budget expression with multiplicity. Lean checks the numerical side conditions and the source-pattern equalities. The final derivation is widened to the advertised budget. The generated file also checks the queried action at fuel two and equality of the submitted profile with the actual cycle quorum program. The recorded dependency of the generated private witness is \nolinkurl{propext} alone. The separate action and profile equalities are checked examples. \href{run:../code/lean_certificate.py}{Translator}\enspace \href{run:../research/verification_log.txt}{Kernel output}
+
+The \href{run:../en/paper.md}{theory paper} derives a graph test for the stability of the designated full-contribution profile. This companion explains what the prover can see, what a proof costs, and what the executable checks establish.
+
+The companion uses the bounded-modal rule interface from the engine of Duclaux et al. \cite{duclaux2026}. Their \href{https://github.com/ColombanD/open-source-game-theory/blob/3eb7e7ea407f90e1303928166259525dc9e49656/REPRODUCING.md}{replication guide} distinguishes the rule engine from its arithmetic PA-$S'$ development. The resource-bounded Löb construction follows the budgeted approach of Critch \cite{critch2019}. Proof-based institutions motivate the program model \cite{critch2022}. A translation to an arithmetic proof predicate with verified size bounds remains open.
+
+\section{Programs, proof costs and interpretation}
+The players are $\mathrm{Fin}\,N$ and actions are $C,D$. Formula constructors are play atoms $\mathrm{plays}(j,a)$, $\top,\bot,\land,\lor,\to,\Box_k$, and a primitive diagonal constructor $\delta_g$. Programs have three constructors. A constant returns its action. A search carries a natural budget, a formula and two program branches. A conditional evaluates a test program, compares its output with a literal action, and selects a program branch. Source syntax permits nested searches and conditionals.
+
+Write $\ell(k)=\operatorname{Nat.log2}(k)+1$, so $\ell(0)=1$. Three size functions matter. In raw formula syntax every play atom costs one unit. The size of a search node is $\ell(k)+\mathrm{syntaxSize}(\varphi)+\mathrm{size}(p)+\mathrm{size}(q)+1$. In a transcript, a play atom costs $|\pi(j)|+1$, a binary connective costs one plus the sizes of its children, and a modal or diagonal constructor costs one plus its numeral and child sizes. This charges the referenced program's raw syntax, including dead branches, at every occurrence of an atom. Player identifiers occupy fixed-size slots in this calculus.
+
+Write $\pi\vdash_k\varphi$ for bounded derivability. Each rule pays the size of its conclusion and, if it takes derivations as premises, the budgets it uses for those premises. For example, modus ponens requires $\pi\vdash_a(\psi\to\varphi)$, $\pi\vdash_b\psi$ and $a+b+|\varphi|_\pi\le k$. Budget monotonicity widens a proved bound at a fixed profile. Changing a submitted source can change the availability and the cost of proofs.
+
+The ten propositional constructors implement modus ponens, implication transitivity, the implication $S$ rule, truth introduction, implication to truth, conjunction introduction under a shared antecedent, the two conjunction projections, and the two disjunction injections. The conjunction rule adds both premise budgets even when the antecedent is shared.
+
+The modal constructors implement internalization, bounded distribution, iteration, budget monotonicity inside the modality, and two diagonal directions. Distribution permits $\Box_a(\varphi\to\alpha)\to(\Box_b\varphi\to\Box_c\alpha)$ when $a+b+|\alpha|_\pi\le c$ and the outer transcript covers the conclusion. Both diagonal directions require and charge for an actual derivation of $\Box_f\varphi\to\varphi$. They relate $\delta_g\varphi$ to $\Box_g(\delta_g\varphi)\to\varphi$. This gate is an explicit premise of the derivation tree.
+
+The two source-reading rules inspect syntax at an index in $\pi$. If $\pi(i)$ is a constant $a$, the first rule yields $\psi\to\mathrm{plays}(i,a)$ for any $\psi$. If $\pi(i)$ is a search of $g,\psi$ with literal constant branches $a,b$, the second yields $\Box_g\psi\to\mathrm{plays}(i,a)$. Its conclusion concerns the success branch. The restriction to constant branches applies to this proof rule. The evaluator accepts arbitrary programs in the branches.
+
+Lean defines the Boolean proof oracle by classical decision on $\pi\vdash_k\varphi$. Fuel zero yields no action. A positive-fuel search selects its branch using the oracle, then evaluates that branch with one less fuel. A conditional supplies this same reduced depth to its test and selected branch. Any successful evaluation persists with additional fuel. Every finite program eventually returns an action relative to the oracle, and each profile admits a unique evaluated action vector. In particular, fuel two suffices for a search with literal constant branches.
+
+Truth is defined by recursion on formulas. A play atom is true exactly when the indicated program returns that action at some fuel. A box means bounded derivability at the same profile. The diagonal is interpreted by $[\![\delta_g\varphi]\!]_\pi=(\pi\vdash_g\delta_g\varphi\ \to\ [\![\varphi]\!]_\pi)$. Induction on a derivation proves $\pi\vdash_k\varphi\Rightarrow[\![\varphi]\!]_\pi$. In the source-search case the boxed premise supplies the positive oracle answer. In the two diagonal cases the two sides have the same interpretation by definition. The inductive rules still charge the gated premise.
+
+\section{From modal cycles to the graph bridge}
+For each fixed $\pi$, the calculus instantiates the local bounded-modal interface and its propositional extension. The size equations for implication, box and diagonal hold by reduction. To state the abstract cycle theorem, fix a positive length $L$, a bounded-modal structure with these exact size laws, sentences $A_{k,i}$ indexed by $k\in\mathbb N$ and $i\in\mathrm{Fin}\,L$, and natural $C_0,D_0$. For every $k,i$ suppose both the sentence size and a proof of the leg $\Box_k A_{k,(i+1)\bmod L}\to A_{k,i}$ are bounded by $C_0\operatorname{Nat.log2}(k)+D_0$. Then there is $K$ such that for all $k\ge K$ and every $i$ there is $m$ with $2m\le k$ and a proof of $A_{k,i}$ within $m$. Each member receives its own proof bound.
+
+The cost of composition can be read off before taking an asymptotic limit. For $t+1$ consecutive legs at subscript $k$, assume all leg proofs and the sizes of the $t+2$ sentences are bounded by $M$, that $M\ge4$, $\operatorname{Nat.log2}(k)+1\le M$, and $18(t+1)M\le k$. The composed implication has box subscript $k-18tM$ and a proof within $(84t+1)M$. Rotating the chain around a cycle and applying bounded Löb to the resulting self-implication gives the cycle result.
+
+For vertex $i$, the guard enumerates every sublist of exactly $\tau(i)$ distinct out-neighbors, conjoins their cooperation atoms and disjoins the clauses. Its interpretation is precisely that at least $\tau(i)$ out-neighbors cooperate. The quorum program searches that guard and chooses $C$ on success and $D$ on failure. Every index it mentions lies in its out-neighborhood. With degree $d$ and threshold $t\le d$, the syntax contains $\binom{d}{t}$ witness clauses. The large-budget estimates fix the graph and thresholds, so the guard contribution can be large as the graph changes.
+
+Starting with $F$ failed vertices, a collapse round retains earlier failures and adds each nonshielded vertex with fewer than its threshold of remaining out-neighbors. After $N$ iterations the set is fixed. At any budget all members of the collapse fail to cooperate if $F$ fails to cooperate and vertices outside $F\cup S$ submit the quorum program. The proof inducts on rounds and uses soundness for the positive search branch.
+
+For completeness fix $G,\tau$ and write $\beta=\mathrm{graphSyntaxBound}(G,\tau)\ge8$. The bound includes the maximum raw guard length, maximum number of witness sublists, and $2N+8$. Let $z=\lfloor\log_2 k\rfloor$, $M=z+\beta+6$, $f=\lfloor k/2\rfloor$, and $P=128\beta^4$. Consider any candidate supported set $U$ and shield set $S$. Members of $U\cap S$ must submit constant $C$. Every $w\in U\setminus S$ must use the designated program and meet its quota within $U$. Each out-neighbor $j$ of those $w$, including every such $j$ outside $U$, must have source size at most $z+\beta+4$. The completeness cutoff is uniform in $U,S$ and the submitted profile under these hypotheses.
+
+Let $\Phi$ conjoin the cooperation atoms for $U$. Both $\Phi$ and any honest $w$'s guard $G_w$ have profile-sensitive size at most $\beta M$. Select a quota-sized neighbor list from $U$, project its atoms from $\Phi$, form their conjunction, then inject that conjunction into the full guard. The calculus pays for the entire disjunction. This proves $\Phi\to G_w$ with budget $a=32\beta^3M$. It costs at most $64\beta^3M$ to internalize the implication, use bounded distribution to reach $\Box_{a+f+|G_w|_\pi}G_w$, widen to $\Box_kG_w$, and compose with the search-success rule. Constant shields give their cooperation legs directly under the same budget. All legs have antecedent $\Box_f\Phi$. Their conjunction uses at most
+
+\[
+P M=128\beta^4(\lfloor\log_2 k\rfloor+\beta+6)
+\]
+to derive $\Box_f\Phi\to\Phi$. This is a derivation cost. The inner subscript $f$ is charged by its numeral length when writing a formula.
+
+A sufficient headroom condition, used together with $k\ge64$, is
+
+\[
+k\ \ge\ (65536P+65536)z+65536P(\beta+8)+262144 .
+\]
+The right-hand side grows logarithmically at fixed $G,\tau$ and dominates both $2(a+\beta M+16)$ and $16384(PM+\beta M+z+8)$. The first bound gives $a+\beta M+16\le f$, so the widened internal budget is legal. The second gives $8192W\le f$ for $W=PM+|\Phi|_\pi+\lfloor\log_2 f\rfloor+8$. The bounded Löb estimate yields a derivation of $\Phi$ of cost $m$ with $2m\le f$. Modus ponens with $\Phi\to G_w$ costs at most $m+a+\beta M\le k$, so every $w\in U\setminus S$ takes the successful branch. Every shield in $U$ takes its constant branch. All these programs return $C$ at depth two. Canonical constant interventions satisfy the source-size hypothesis and the peeling complement supplies such a $U$.
+
+After an arbitrary coalition deviation, let $D$ be its realized defectors and $S$ its remaining members. The all-budget collapse argument forces the original defect set to contain the canonical collapse seeded by $D$ and shielded by $S$. At any budget satisfying canonical core realization, submitting the corresponding constants realizes exactly that collapse, preserving each cartel member's action. This is the comparison used by the economic reduction. The two profiles enter the argument through separate derivability judgments.
+
+\section{Source visibility and padding}
+On the directed three-cycle with threshold one, compare the all-quorum profile with the profile in which player 2 alone submits constant defection. For every sufficiently large common budget, player 0 has identical own source and identical source at its only out-neighbor, player 1. Its depth-two action is $C$ in the first profile and $D$ in the second. Consequently no function on three-player profiles that is invariant on player 0's static one-hop views agrees everywhere with its depth-two action on this cycle. The comparison concerns a reader of source texts. A communication protocol with relayed attestations would require its own observations and semantics.
+
+A flat search with default branch $b$ returns $b$ at depth two whenever $|\varphi|_\pi>k$. In a separate three-player graph, player 0 needs one of players 1 and 2 to cooperate, and player 1 always cooperates. Compare a constant defector at player 2 with a semantically equivalent defector padded by $k$ nested dead branches. For every $k\ge64$ the padded source has size $3k+1$, the neighbors' actions remain $C,D$, and the observer changes from $C$ to $D$. The padding length is chosen for the current budget. The proof uses a guard derivation within 64 in the original profile and the unavoidable conclusion-size cost in the padded profile.
+
+The worst-case resilience theorem still quantifies over unbounded faulty source lengths. A graph has isolated singleton-fault survivors if no vertex in the unshielded core after losing $v$ has $v$ as an out-neighbor. At sufficient budgets this condition and a uniform upper bound $M$ on singleton collapse size guarantee at least $N-M$ honest cooperators after replacing any one program by any DSL term. The measured set erases the faulty vertex even when it returns $C$. Both extremal witnesses satisfy this isolation condition. The divisible construction uses disjoint unanimity cliques. The nondivisible one uses unanimity hubs with threshold-zero peripheral vertices. Thus a potentially oversized faulty source lies outside the guards needed for the survivor proof.
+
+\section{What the independent evaluator checks}
+The executable checker stores syntax trees as tagged tuples. Under a fixed profile it infers each certificate line's conclusion and cost from the primitive rule, arguments and earlier lines. References compress the file. If a rule uses a premise twice, both instances contribute to the tree cost. The checker validates the profile indices, existence of earlier premises, source patterns, modal inequalities, final goal and final budget. It exercises eight rejected mutations, including a missing diagonal premise, a changed hidden source and a one-unit budget shortfall for the submitted transcript. \href{run:../code/npf_certificates.py}{Rule checker and replay}\enspace \href{run:../code/verify_osgt.py}{Mutation tests}\enspace \href{run:../code/verification_report.json}{Recorded results}
+
+The exhaustive backward search has an executable cap of 10. Subtract the cost of the conclusion. Each remaining proof premise then has a smaller admissible budget. For a two-premise rule the missing middle formulas occur in paid premises, which bounds their raw enumeration by their profile-sensitive sizes. For a diagonal rule the numeral of the hidden gate subscript occurs in the gate premise and has bounded digit length. The implementation checks affordable budget splits and returns whether some rule succeeds. On budgets 0 through 4 an independent hand-enumerated census is checked for all formulas up to each queried budget on three one-player profiles. The query counts are 94, 94 and 56 respectively for constant $C$, constant $D$ and a budget-2 search of truth. This is executable validation of a second implementation. Its general correctness has no Python-to-Lean refinement theorem in the artifact. \href{run:../code/bounded_search.py}{Backward search}\enspace \href{run:../code/operational_checks.py}{Small census}\enspace \href{run:../code/verification_report.json}{primitive\_certificates.calculus\_exhaustion}
+
+At larger budgets \nolinkurl{Execution} gathers positive evidence by replaying proposed derivations, including joint proofs built by enumerating candidate supports from submitted sources. It considers each candidate joint action mask. A query whose conclusion exceeds its budget must fail. A query whose propositional truth is false in this hypothetical mask must also fail if that mask is the true outcome, by soundness. Unknown modal truth is left undecided. An unresolved query explores both branches. The evaluator retains a mask if every player's predicted action is possible at that program's syntax-tree height. A singleton set of masks determines the joint outcome in this check. Multiple masks record incomplete evidence. This procedure takes programs as inputs. Graph peeling and the union of supported vertex sets are separate comparators in the test harness. \href{run:../code/operational_checks.py}{Operational evaluator}\enspace \href{run:../code/verify_osgt.py}{Comparators and tests}
+
+Operational runs cover 1,446 canonical interventions, comprising 15 with one player, 1,296 with two players (both families include loops and thresholds up to out-degree plus one), and 135 interventions on five three-player specifications. Across these interventions the checker caches 160 distinct canonical source profiles. Thirty nested-search/conditional small-budget queries also test evaluation depth. The separate three-player cycle deviation library yields 342 nonempty coalition submissions, of which 26 use constants only and 316 include conditional programs. The checker uniquely determines the action vector in 300 cases. In the other 42 it retains multiple candidates. Every profile has one semantic outcome. The replacement inclusion is checked against every surviving candidate mask, including those in the unresolved cases. \href{run:../code/verification_report.json}{operational.counts and operational.conditional\_suite}\enspace \href{run:../code/verify_osgt.py}{Enumeration loops}
+
+The graph checks cover 512 viable loop-free graph/threshold configurations on three players and 13,824 disjoint defector/shield assignments. They compare peeling with the union of all supported candidate sets and check rational payoff criteria. Enumeration on four players covers 160,000 viable loop-free graph/threshold configurations. At $q=2$ the TU-stable designs attaining singleton loss two are precisely the three labeled pairings. At $q=3$ no TU-stable design attains loss three. These counts enumerate finite graph problems. They are separate from evaluation of source programs. \href{run:../code/verification_report.json}{small\_games and extremal}\enspace \href{run:../code/verify_osgt.py}{Graph and payoff tests}
+
+The same suite tests every integer $1\le T<N$ for $2\le N\le7$ on the threshold topology examples, for 36,048 coalition-assignment/threshold cases at $B=3,c=2$. It also exercises the six-player independent-submission lottery with $r=2$, $c=1$ and defection probability $1/8$, obtaining gain $1/48$ for each of the two cartel members. A separate finite padding example at budget 128 changes guard size from 11 to 146 and the outcome from \nolinkurl{CCD} to \nolinkurl{DCD}. Its dead branch uses a large budget numeral, whereas the quantified Lean witness uses iterated dead branches. \href{run:../code/verification_report.json}{threshold\_games, mixed\_deviation and operational.padding}\enspace \href{run:../code/verify_osgt.py}{Finite tests}
+
+The topology comparison reports the minimum survivor count after constant defection and checks Nash independently at every vertex. The two quantifiers matter if singleton losses differ. On a unanimity clique of size eleven plus an isolated zero-quota player at $N=12,r=3$, the worst fault leaves only one survivor, yet defection at the isolated vertex is profitable. The checker exercises this uneven-loss case. \href{run:../code/verify_osgt.py}{Topology checks}\enspace \href{run:../code/verification_report.json}{Data and regenerated figures}
+
+\section{Reproduce the artifact}
+Use Git, Elan, and Python 3.12. From a fresh checkout on a system with Elan and Python on the path, install the pinned toolchain and fetch the Mathlib cache once. The following shell commands stop on an unsuccessful step. Run them from the repository root.
+
+\begin{verbatim}
+set -e
+elan toolchain install leanprover/lean4:v4.28.0
+(cd lean && lake exe cache get && lake build && lake env lean Audit.lean)
+python3 -B code/verify_osgt.py
+python3 -B code/verify_osgt.py --replay code/example_npf_certificate.json
+python3 -B code/lean_certificate.py \
+    code/example_npf_certificate.json --check-lean
+\end{verbatim}
+In the supplied Windows setup, use the pinned D: locations. The driver checks the cached Mathlib git revision before it builds. On a fresh Windows setup, install the toolchain and run \nolinkurl{lake exe cache get} from \nolinkurl{lean/} after setting these variables and before invoking the driver. Preserve an existing \nolinkurl{lean/.lake/} cache. The workstation's Python interpreter is at \nolinkurl{D:/.conda/envs/pytorch/python.exe}.
+
+\begin{verbatim}
+$env:ELAN_HOME = 'D:\.elan'
+$env:PATH = 'D:\.elan\bin;' + $env:PATH
+$env:TMP = 'D:\tmp'
+$env:TEMP = 'D:\tmp'
+$env:MATHLIB_CACHE_DIR = 'D:\tmp\mathlib-cache'
+.\verify.ps1
+\end{verbatim}
+The recorded run used Lean 4.28.0 (\nolinkurl{7e01a1bf5c70fc6167d49c345d3bf80596e9a79b}), Mathlib v4.28.0 (\nolinkurl{8f9d9cff6bd728b17a24e163c9402775d9e6a365}), and Python 3.12.3. \nolinkurl{--write} refreshes the JSON report, the certificate JSON and the two SVG figures. Routine verification reconstructs and compares those four files in memory. The figure PDFs are vector copies checked separately against the SVGs. \href{run:../verify.ps1}{Driver}\enspace \href{run:../research/verification_log.txt}{Build and certificate log}\enspace \href{run:../code/verification_report.json}{Generated data}
+
+\section{Module and dependency census}
+The library comprises 20 source modules. The table gives each module's responsibility and one declaration defined in that file. The \href{run:../lean/OpenSourceGames.lean}{public entry point} imports eight terminal modules. Their transitive closure reaches all 20. The separate \href{run:../lean/Audit.lean}{axiom audit} imports the public entry point. These two files bring the source scan to 22. The \href{run:../research/lean_theorems.md}{source index} enumerates 180 explicitly named public theorems and lemmas, using the spelling at each declaration site.
+
+\par\smallskip\begingroup\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{.40\linewidth}>{\RaggedRight\arraybackslash}p{.54\linewidth}@{}}
+\toprule
+\textbf{Project module} & \textbf{Responsibility and traced declaration} \\
+\midrule\endhead
+\bottomrule\endfoot
+\href{run:../lean/OpenSourceGames/Asymptotics.lean}{\nolinkurl{lean/OpenSourceGames/Asymptotics.lean}} & Numeral costs and eventual logarithmic headroom. \href{run:../lean/OpenSourceGames/Asymptotics.lean}{\nolinkurl{OSGT.linear_log2_add_le}} \\
+\href{run:../lean/OpenSourceGames/BoundedGL.lean}{\nolinkurl{lean/OpenSourceGames/BoundedGL.lean}} & Modal rules, chain composition and cycle proof. \href{run:../lean/OpenSourceGames/BoundedGL.lean}{\nolinkurl{OSGT.BoundedGL.cycle_pblt}} \\
+\href{run:../lean/OpenSourceGames/Payoffs.lean}{\nolinkurl{lean/OpenSourceGames/Payoffs.lean}} & Binary actions and rational public-goods payoffs. \href{run:../lean/OpenSourceGames/Payoffs.lean}{\nolinkurl{OSGT.linearPGG}} \\
+\href{run:../lean/OpenSourceGames/TransparencyGraph.lean}{\nolinkurl{lean/OpenSourceGames/TransparencyGraph.lean}} & Finite graph pruning and example topologies. \href{run:../lean/OpenSourceGames/TransparencyGraph.lean}{\nolinkurl{OSGT.shieldCollapse_fixed}} \\
+\href{run:../lean/OpenSourceGames/NPlayerEngine.lean}{\nolinkurl{lean/OpenSourceGames/NPlayerEngine.lean}} & Source language, evaluator and proof semantics. \href{run:../lean/OpenSourceGames/NPlayerEngine.lean}{\nolinkurl{OSGT.NPf_sound}} \\
+\href{run:../lean/OpenSourceGames/PayoffAlgebra.lean}{\nolinkurl{lean/OpenSourceGames/PayoffAlgebra.lean}} & Changes in payoff under lost cooperation. \href{run:../lean/OpenSourceGames/PayoffAlgebra.lean}{\nolinkurl{OSGT.linear_payoffChange}} \\
+\href{run:../lean/OpenSourceGames/PublicGoods.lean}{\nolinkurl{lean/OpenSourceGames/PublicGoods.lean}} & Program updates and coalition equilibrium predicates. \href{run:../lean/OpenSourceGames/PublicGoods.lean}{\nolinkurl{OSGT.IsProgramNash}} \\
+\href{run:../lean/OpenSourceGames/CoreEquivalence.lean}{\nolinkurl{lean/OpenSourceGames/CoreEquivalence.lean}} & Derivation of canonical graph outcomes. \href{run:../lean/OpenSourceGames/CoreEquivalence.lean}{\nolinkurl{OSGT.theorem1_exact_core_equivalence}} \\
+\href{run:../lean/OpenSourceGames/Replacement.lean}{\nolinkurl{lean/OpenSourceGames/Replacement.lean}} & Domination by constant submissions for a realized cartel. \href{run:../lean/OpenSourceGames/Replacement.lean}{\nolinkurl{OSGT.constant_replacement}} \\
+\href{run:../lean/OpenSourceGames/Equilibria.lean}{\nolinkurl{lean/OpenSourceGames/Equilibria.lean}} & Payoff-specific finite cartel tests. \href{run:../lean/OpenSourceGames/Equilibria.lean}{\nolinkurl{OSGT.threshold_coalitions_iff}} \\
+\href{run:../lean/OpenSourceGames/MainResults.lean}{\nolinkurl{lean/OpenSourceGames/MainResults.lean}} & Joint budget and parameter quantifiers. \href{run:../lean/OpenSourceGames/MainResults.lean}{\nolinkurl{OSGT.eventual_program_characterizations}} \\
+\href{run:../lean/OpenSourceGames/Extremal.lean}{\nolinkurl{lean/OpenSourceGames/Extremal.lean}} & Sharp graph loss bound and attaining designs. \href{run:../lean/OpenSourceGames/Extremal.lean}{\nolinkurl{OSGT.extremal_singleton_loss}} \\
+\href{run:../lean/OpenSourceGames/ExtremalEquilibria.lean}{\nolinkurl{lean/OpenSourceGames/ExtremalEquilibria.lean}} & Program equilibrium and constant-defector losses. \href{run:../lean/OpenSourceGames/ExtremalEquilibria.lean}{\nolinkurl{OSGT.extremal_program_singleton_loss}} \\
+\href{run:../lean/OpenSourceGames/ExtremalByzantine.lean}{\nolinkurl{lean/OpenSourceGames/ExtremalByzantine.lean}} & Honest survivors under arbitrary single replacements. \href{run:../lean/OpenSourceGames/ExtremalByzantine.lean}{\nolinkurl{OSGT.extremal_byzantine_survival}} \\
+\href{run:../lean/OpenSourceGames/Rigidity.lean}{\nolinkurl{lean/OpenSourceGames/Rigidity.lean}} & Tight predecessors and equality-case classification. \href{run:../lean/OpenSourceGames/Rigidity.lean}{\nolinkurl{OSGT.program_optimal_graph_rigidity}} \\
+\href{run:../lean/OpenSourceGames/TopologicalEquilibria.lean}{\nolinkurl{lean/OpenSourceGames/TopologicalEquilibria.lean}} & Clique and cycle blocking thresholds. \href{run:../lean/OpenSourceGames/TopologicalEquilibria.lean}{\nolinkurl{OSGT.threshold_complete_separation}} \\
+\href{run:../lean/OpenSourceGames/ModularTopology.lean}{\nolinkurl{lean/OpenSourceGames/ModularTopology.lean}} & Blockwise directed cycles and shielding. \href{run:../lean/OpenSourceGames/ModularTopology.lean}{\nolinkurl{OSGT.modularCycle_program_equilibria}} \\
+\href{run:../lean/OpenSourceGames/Hybrid.lean}{\nolinkurl{lean/OpenSourceGames/Hybrid.lean}} & Maximum participation with designated outsiders submitting constant D. \href{run:../lean/OpenSourceGames/Hybrid.lean}{\nolinkurl{OSGT.max_equilibrium_participation}} \\
+\href{run:../lean/OpenSourceGames/Visibility.lean}{\nolinkurl{lean/OpenSourceGames/Visibility.lean}} & Equal private views and source-padding witnesses. \href{run:../lean/OpenSourceGames/Visibility.lean}{\nolinkurl{OSGT.no_oneHop_factorization}} \\
+\href{run:../lean/OpenSourceGames/Mixed.lean}{\nolinkurl{lean/OpenSourceGames/Mixed.lean}} & Independent lottery over submitted constants. \href{run:../lean/OpenSourceGames/Mixed.lean}{\nolinkurl{OSGT.MixedExample.pure_strong_and_mixed_improvement}} \\
+\end{longtable}
+\endgroup\par\smallskip
+The reproduction driver scans locally owned sources for proof placeholders and explicit custom axiom declarations. The saved run reports 3,123 Lake jobs including dependencies. The audit executes 59 individual \nolinkurl{#print axioms} commands, then collects transitive axiom dependencies for every environment entry under the \nolinkurl{OSGT} prefix classified by Lean as a theorem or axiom. This includes generated declarations. The combined count is 676, and their union of dependencies is \nolinkurl{propext}, \nolinkurl{Classical.choice} and \nolinkurl{Quot.sound}. Individual results can use a smaller subset. The conclusion-size theorem uses \nolinkurl{propext} and \nolinkurl{Quot.sound}. The driver and inventory measure different objects. \href{run:../lean/Audit.lean}{Audit code}\enspace \href{run:../verify.ps1}{Driver}\enspace \href{run:../research/verification_log.txt}{Recorded output}
+
+\section{Formal verification map}
+\par\smallskip\begingroup\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{.40\linewidth}>{\RaggedRight\arraybackslash}p{.54\linewidth}@{}}
+\toprule
+\textbf{Topic} & \textbf{Lean declarations} \\
+\midrule\endhead
+\bottomrule\endfoot
+Source language and interpreter & \href{run:../lean/OpenSourceGames/NPlayerEngine.lean}{\nolinkurl{OSGT.NProg}}, \href{run:../lean/OpenSourceGames/NPlayerEngine.lean}{\nolinkurl{OSGT.NFormula}}, \href{run:../lean/OpenSourceGames/NPlayerEngine.lean}{\nolinkurl{OSGT.Profile}}, \href{run:../lean/OpenSourceGames/NPlayerEngine.lean}{\nolinkurl{OSGT.proofSearch}}, \href{run:../lean/OpenSourceGames/NPlayerEngine.lean}{\nolinkurl{OSGT.neval}}, \href{run:../lean/OpenSourceGames/NPlayerEngine.lean}{\nolinkurl{OSGT.evaluatesTo_exists}}, \href{run:../lean/OpenSourceGames/NPlayerEngine.lean}{\nolinkurl{OSGT.evaluatesTo_unique}} \\
+Semantics and bounded transcript & \href{run:../lean/OpenSourceGames/NPlayerEngine.lean}{\nolinkurl{OSGT.NPf}}, \href{run:../lean/OpenSourceGames/NPlayerEngine.lean}{\nolinkurl{OSGT.NFormula.interp}}, \href{run:../lean/OpenSourceGames/NPlayerEngine.lean}{\nolinkurl{OSGT.NPf_sound}}, \href{run:../lean/OpenSourceGames/NPlayerEngine.lean}{\nolinkurl{OSGT.NPf_size_le}} \\
+Shared and exact modal interface & \href{run:../lean/OpenSourceGames/BoundedGL.lean}{\nolinkurl{OSGT.BoundedGL}}, \href{run:../lean/OpenSourceGames/BoundedGL.lean}{\nolinkurl{OSGT.BoundedGL.SizeExact}}, \href{run:../lean/OpenSourceGames/BoundedGL.lean}{\nolinkurl{OSGT.BoundedGL.chain_compose}}, \href{run:../lean/OpenSourceGames/BoundedGL.lean}{\nolinkurl{OSGT.BoundedGL.cycle_pblt}}, \href{run:../lean/OpenSourceGames/BoundedGL.lean}{\nolinkurl{OSGT.BoundedGL.pblt_bounded}} \\
+Instantiation and local guards & \href{run:../lean/OpenSourceGames/NPlayerEngine.lean}{\nolinkurl{OSGT.npfBoundedGL}}, \href{run:../lean/OpenSourceGames/NPlayerEngine.lean}{\nolinkurl{OSGT.npfBoundedGL_sizeExact}}, \href{run:../lean/OpenSourceGames/NPlayerEngine.lean}{\nolinkurl{OSGT.quorumGuard}}, \href{run:../lean/OpenSourceGames/NPlayerEngine.lean}{\nolinkurl{OSGT.quorumBot_isGraphLocal}} \\
+Collapse, cost and realization & \href{run:../lean/OpenSourceGames/CoreEquivalence.lean}{\nolinkurl{OSGT.shieldCascade_no_playC}}, \href{run:../lean/OpenSourceGames/CoreEquivalence.lean}{\nolinkurl{OSGT.graphSyntaxBound}}, \href{run:../lean/OpenSourceGames/CoreEquivalence.lean}{\nolinkurl{OSGT.standard_bot_size_le}}, \href{run:../lean/OpenSourceGames/CoreEquivalence.lean}{\nolinkurl{OSGT.shieldCore_completeness}}, \href{run:../lean/OpenSourceGames/CoreEquivalence.lean}{\nolinkurl{OSGT.theorem1_exact_core_equivalence}} \\
+Canonical replacement & \href{run:../lean/OpenSourceGames/Replacement.lean}{\nolinkurl{OSGT.CanonicalAt}}, \href{run:../lean/OpenSourceGames/Replacement.lean}{\nolinkurl{OSGT.eventually_canonical}}, \href{run:../lean/OpenSourceGames/Replacement.lean}{\nolinkurl{OSGT.constant_replacement}}, \href{run:../lean/OpenSourceGames/Replacement.lean}{\nolinkurl{OSGT.stable_iff_canonical}} \\
+Source access and the padding witness & \href{run:../lean/OpenSourceGames/Visibility.lean}{\nolinkurl{OSGT.threeCycle_same_view_opposite_actions}}, \href{run:../lean/OpenSourceGames/Visibility.lean}{\nolinkurl{OSGT.no_oneHop_factorization}}, \href{run:../lean/OpenSourceGames/Visibility.lean}{\nolinkurl{OSGT.overbudget_search_defaults}}, \href{run:../lean/OpenSourceGames/Visibility.lean}{\nolinkurl{OSGT.padding_true_quorum_flips_action}} \\
+Worst-case guarantee & \href{run:../lean/OpenSourceGames/ExtremalByzantine.lean}{\nolinkurl{OSGT.isolated_survives_arbitrary_code}}, \href{run:../lean/OpenSourceGames/ExtremalByzantine.lean}{\nolinkurl{OSGT.extremal_byzantine_survival}} \\
+\end{longtable}
+\endgroup\par\smallskip
+\bibliographystyle{plain}
+\bibliography{../en/references}
+\end{document}

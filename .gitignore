@@ -1,0 +1,37 @@
+# Local comparison checkout and archived work
+/upstream-osgt/
+/_archive_kourovka/
+/research/gpt62_*.md
+/research/independent_paper_audit*.md
+
+# Lean packages and build products
+/lean/.lake/
+
+# Python
+**/__pycache__/
+*.py[cod]
+.venv/
+
+# TeX intermediates (the manuscript and figure PDFs are publication assets)
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex*
+*.toc
+*.xdv
+*.dvi
+*.lof
+*.lot
+*.nav
+*.snm
+*.vrb
+
+# Machine-local metadata
+.DS_Store
+Thumbs.db
